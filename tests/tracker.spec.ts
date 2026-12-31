@@ -463,3 +463,23 @@ test('country stars toggle independently of opening a regional midnight', async 
   await expect(page.locator('.place-row')).toHaveCount(1)
   await expect(page.locator('.place-row')).toContainText('Auckland')
 })
+
+test('country sort dropdown focus outline follows its rounded wrapper', async ({ page }) => {
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  const sort = page.getByRole('combobox', { name: 'Sort countries' })
+  await sort.focus()
+  const styles = await page.evaluate(() => {
+    const order = getComputedStyle(document.querySelector('.order')!)
+    const select = getComputedStyle(document.querySelector('.order select')!)
+    return {
+      orderBorderRadius: order.borderRadius,
+      orderOutlineStyle: order.outlineStyle,
+      orderBorderColor: order.borderColor,
+      selectOutlineStyle: select.outlineStyle,
+    }
+  })
+  expect(styles.selectOutlineStyle).toBe('none')
+  expect(styles.orderBorderRadius).toBe('6px')
+  expect(styles.orderOutlineStyle).toBe('solid')
+  expect(styles.orderBorderColor).toBe('rgb(255, 187, 85)')
+})

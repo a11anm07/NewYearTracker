@@ -534,7 +534,8 @@ h2 {
   height: 100%;
   color: white;
 }
-.search input:focus-visible {
+.search input:focus-visible,
+.order select:focus-visible {
   outline: none;
 }
 .search:focus-within,
