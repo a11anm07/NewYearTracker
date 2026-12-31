@@ -241,13 +241,43 @@ test('zoom reveals cities and pan preserves midnight until reset', async ({ page
   await expect(page.locator('.map-marker')).toHaveText('Bangkok')
 })
 
-test('wheel and keyboard zoom respect limits and return to overview on a new stop', async ({
+test('vertical wheel scrolls the page over the map without zooming', async ({ page }) => {
+  const atlas = page.locator('.atlas')
+  const box = (await atlas.boundingBox())!
+  const x = box.x + box.width * 0.72
+  const y = box.y + box.height * 0.5
+
+  await page.mouse.move(x, y)
+  await page.mouse.wheel(0, 200)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await expect(atlas).toHaveAttribute('data-zoom', '1.00')
+
+  await page.mouse.wheel(0, -200)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(atlas).toHaveAttribute('data-zoom', '1.00')
+
+  await page.getByRole('button', { name: 'Zoom in' }).click()
+  await expect(atlas).toHaveAttribute('data-zoom', '2.00')
+
+  await page.mouse.move(x, y)
+  await page.mouse.wheel(0, 200)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await expect(atlas).toHaveAttribute('data-zoom', '2.00')
+
+  await page.mouse.wheel(0, -200)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(atlas).toHaveAttribute('data-zoom', '2.00')
+})
+
+test('modifier wheel and keyboard zoom respect limits and return to overview on a new stop', async ({
   page,
 }) => {
   const map = page.getByRole('slider')
   const box = (await page.locator('.atlas').boundingBox())!
   await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.5)
+  await page.keyboard.down('Meta')
   await page.mouse.wheel(0, -160)
+  await page.keyboard.up('Meta')
   await expect(page.locator('.detail-city').first()).toBeVisible()
   await map.press('0')
   await expect(page.locator('.atlas')).toHaveAttribute('data-zoom', '1.00')

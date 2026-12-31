@@ -83,8 +83,8 @@ export function useMapNavigation(
     applyDetail(null)
   }
 
-  // Capture wheel input only over the geographic area. Scrolling over the
-  // countdown still moves the page. Trackpad pinches arrive as ctrl+wheel.
+  // Leave plain vertical wheel input to page scrolling. Trackpad pinches
+  // arrive as ctrl+wheel, and Ctrl/Cmd+scroll explicitly zooms the map.
   const handlers = useRef({ zoomBy, pan })
   handlers.current = { zoomBy, pan }
   useLayoutEffect(() => {
@@ -93,8 +93,15 @@ export function useMapNavigation(
       const { slide } = latest.current
       const detail = detailRef.current
       const { zoomBy, pan } = handlers.current
-      const horizontal = !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)
-      if (horizontal && !detail) {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault()
+        const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+        zoomBy(Math.exp(-clamp(pixels * (e.ctrlKey ? 0.012 : 0.004), 0.7)))
+        return
+      }
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+      if (!horizontal) return
+      if (!detail) {
         e.preventDefault()
         slide.wheel(e.deltaX)
         return
@@ -102,14 +109,9 @@ export function useMapNavigation(
       const box = el.getBoundingClientRect()
       const overMap =
         box.width <= 740 ? e.clientY - box.top > 164 : e.clientX - box.left > box.width * 0.44
-      if (!overMap && !e.ctrlKey) return
-      if (!detail && e.deltaY > 0 && !e.ctrlKey) return
+      if (!overMap) return
       e.preventDefault()
-      if (horizontal) pan(-e.deltaX, -e.deltaY)
-      else {
-        const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
-        zoomBy(Math.exp(-clamp(pixels * (e.ctrlKey ? 0.012 : 0.004), 0.7)))
-      }
+      pan(-e.deltaX, -e.deltaY)
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
