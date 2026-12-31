@@ -24,38 +24,19 @@ export function landmarksFor(events: Midnight[]): Landmark[] {
 
 // Real time zones zigzag. Aim along their reference meridians to keep the
 // panorama sliding west, with the actual city pinned at its own coordinates.
-export function cameraPath(events: Midnight[], points: Landmark[], height: number, scale: number) {
-  const latitudeRoom = (height * 0.2) / scale
-  return points.map(({ lon, lat, index }) => {
+export function cameraPath(events: Midnight[], points: Landmark[]) {
+  return points.map(({ lon, index }) => {
     const meridian = events[index].offset / 4
     const before = (events[index - 1] ?? events[index]).offset / 4
     const after = (events[index + 1] ?? events[index]).offset / 4
     const mean = (before + 2 * meridian + after) / 4
-    const aim = mean * 0.9 + lon * 0.1
-    // Anticipate the adjoining latitudes to avoid bouncing north and south.
-    const average =
-      ((points[index - 1] ?? points[index]).lat +
-        2 * lat +
-        (points[index + 1] ?? points[index]).lat) /
-      4
-    const latitude = Math.min(
-      90 - (height * 0.54) / scale,
-      Math.max(
-        -90 + (height * 0.46) / scale,
-        Math.max(lat - latitudeRoom, Math.min(lat + latitudeRoom, average * 0.55)),
-      ),
-    )
-    return { lon: aim, lat: latitude }
+    return mean * 0.9 + lon * 0.1
   })
 }
 
-export function interpolate(path: Point[], position: number): Point {
-  const i = Math.floor(position),
-    fraction = position - i
-  const start = path[i],
-    end = path[i + 1] ?? start
-  return {
-    lon: start.lon + (end.lon - start.lon) * fraction,
-    lat: start.lat + (end.lat - start.lat) * fraction,
-  }
+export function interpolate(path: number[], position: number) {
+  const i = Math.floor(position)
+  const start = path[i]
+  const end = path[i + 1] ?? start
+  return start + (end - start) * (position - i)
 }

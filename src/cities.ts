@@ -41,12 +41,17 @@ export function cityLabels(
   const x = width * (mobile ? 0.5 : 0.71),
     y = height * 0.54
   const leftEdge = mobile ? 6 : width * 0.465
-  const topEdge = height * (mobile ? 0.17 : 0.12)
-  const bottom = height * (mobile ? 0.82 : 0.87)
+  const topEdge = height * 0.12
+  const bottom = height * 0.87
   const pinX = x + (near(pin.lon, centre.lon) - centre.lon) * scale
   const pinY = y + (centre.lat - pin.lat) * scale
   const blocked: Box[] = [
-    { x: pinX, y: pinY - 40, w: pin.name.length * 4.6 + 22, h: 24 },
+    {
+      x: pinX,
+      y: pinY - (mobile ? 34 : 40),
+      w: pin.name.length * (mobile ? 3.8 : 4.6) + (mobile ? 17 : 22),
+      h: mobile ? 19 : 24,
+    },
     { x: pinX, y: pinY, w: 14, h: 14 },
     { x: width - (mobile ? 28 : Math.max(width * 0.024, 16) + 21), y: height / 2, w: 30, h: 76 },
   ]
@@ -66,7 +71,7 @@ export function cityLabels(
     if (!free(dot)) continue
     const name = c.name
     if (name === pin.name && Math.hypot(left - pinX, top - pinY) < scale) continue
-    const w = Math.max(name.length * (mobile ? 3.7 : 4.1) + 5, 16)
+    const w = Math.max(name.length * (mobile ? 3.2 : 4.1) + (mobile ? 4 : 5), 16)
     const text = [
       { placement: 'bottom', x: left, y: top + 15, w, h: 10 },
       { placement: 'top', x: left, y: top - 15, w, h: 10 },

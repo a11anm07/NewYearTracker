@@ -70,27 +70,34 @@ export const WorldMap = memo(function WorldMap({
   }, [])
 
   const mobile = width <= 740
-  const baseScale = Math.max(width / 232, height / 78, 3.25)
-
   const anchors = useMemo(() => landmarksFor(events), [events])
-  const path = useMemo(
-    () => cameraPath(events, anchors, height, baseScale),
-    [events, anchors, height, baseScale],
-  )
+  const path = useMemo(() => cameraPath(events, anchors), [events, anchors])
   const current = anchors[index]
   const target = highlight && city ? { ...pointFor(highlight, city), city } : current
+  // Keep one frame across all stops, including a search result on entry.
+  // Leave 13% above and below the extreme pins for their radius and the 10% edge fades.
+  const [frame] = useState(() => {
+    const north = Math.max(target.lat, ...anchors.map((p) => p.lat))
+    const south = Math.min(target.lat, ...anchors.map((p) => p.lat))
+    const span = Math.min(180, (north - south) / 0.74)
+    const top = Math.min(90, Math.max(span - 90, north + span * 0.13))
+    return { top, span }
+  })
+  const baseScale = height / frame.span
+  const y = height * 0.54
+
   // A search result can be a long way from the usual landmark (e.g. Antarctica).
   // Use it as the starting keyframe until the drag reaches the adjacent stop.
-  const [origin, setOrigin] = useState(() => (highlight ? { index, point: target } : null))
+  const [origin, setOrigin] = useState(() => (highlight ? { index, lon: target.lon } : null))
   useLayoutEffect(() => {
     if (origin && !highlight && (index === origin.index || Math.abs(position - origin.index) >= 1))
       setOrigin(null)
   }, [highlight, index, position, origin])
   const frames = path.slice()
-  if (origin && (highlight || index !== origin.index)) frames[origin.index] = origin.point
+  if (origin && (highlight || index !== origin.index)) frames[origin.index] = origin.lon
   const nav = useMapNavigation(index, target, baseScale, slide)
   const centre = useMapMotion(
-    nav.detail ?? { ...interpolate(frames, position), zoom: 1 },
+    nav.detail ?? { lon: interpolate(frames, position), lat: frame.top - y / baseScale, zoom: 1 },
     baseScale,
   )
   const scale = baseScale * centre.zoom
@@ -102,12 +109,12 @@ export const WorldMap = memo(function WorldMap({
   const zoom = nav.detail?.zoom ?? 1
   const showCities = expanded && centre.zoom > 1.01
   const x = width * (mobile ? 0.5 : 0.71)
-  const y = height * 0.54
   const pointStyle = ({ lon, lat }: Point) => ({
     left: x + (near(lon, centre.lon) - centre.lon) * scale,
     top: y + (centre.lat - lat) * scale,
   })
   const pin = pointStyle(target)
+  const labelBelow = !expanded && pin.top < height * 0.1 + 60
   const showPinName =
     !expanded ||
     (pin.left > width * (mobile ? 0.15 : 0.5) &&
@@ -120,7 +127,11 @@ export const WorldMap = memo(function WorldMap({
     [events, index],
   )
   const occupied = [
-    { ...pin, top: pin.top - 30, span: Math.min(120, target.city.length * 4.7 + 26) },
+    {
+      ...pin,
+      top: pin.top + (labelBelow ? 38 : -38),
+      span: Math.min(120, target.city.length * 4.7 + 26),
+    },
     ...together.map((p) => ({ ...pointStyle(p), span: 9 })),
   ]
   const labels = showCities
@@ -164,7 +175,7 @@ export const WorldMap = memo(function WorldMap({
               ')',
           }}
         >
-          {[-1, 0, 1].map((copy) => (
+          {[-2, -1, 0, 1, 2].map((copy) => (
             <img
               key={copy}
               alt=""
@@ -216,7 +227,7 @@ export const WorldMap = memo(function WorldMap({
         ) : (
           together.map((p, i) => <i key={i} className="map-neighbour" style={pointStyle(p)} />)
         )}
-        <div className="map-marker" style={pin}>
+        <div className="map-marker" data-below={labelBelow} style={pin}>
           {showPinName && <span>{target.city}</span>}
         </div>
       </div>

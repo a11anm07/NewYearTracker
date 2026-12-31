@@ -31,14 +31,14 @@ test('Pacific stops use adjacent copies of the world', () => {
 })
 
 test('the camera travels continuously west, including fractional time zones', () => {
-  const path = cameraPath(events, anchors, 410, 5.5)
+  const path = cameraPath(events, anchors)
   for (let i = 1; i < path.length; i++) {
     const from = path[i - 1],
       to = path[i]
     const mid = interpolate(path, i - 0.5)
-    assert.ok(from.lon > mid.lon && mid.lon > to.lon, anchors[i].city)
-    assert.ok(from.lon - to.lon < 25)
-    assert.ok(Math.abs((from.lat + to.lat) / 2 - mid.lat) < 1e-8)
+    assert.ok(from > mid && mid > to, anchors[i].city)
+    assert.ok(from - to < 25)
+    assert.ok(Math.abs((from + to) / 2 - mid) < 1e-8)
   }
   assert.deepEqual(interpolate(path, path.length - 1), path.at(-1))
 })

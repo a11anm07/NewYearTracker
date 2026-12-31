@@ -64,6 +64,9 @@ export function Timeline({
     Math.max(0, Math.min(events.length - 1, rail.current!.scrollLeft / stride()))
   const nearest = () => Math.round(progress())
   function centre(i: number, smooth: boolean) {
+    // A pending trackpad snap must not override a new keyboard or button selection.
+    clearTimeout(wheelTimer.current)
+    rail.current!.classList.remove('dragging')
     requested.current = i
     if (!smooth) setPosition(i)
     rail.current!.scrollTo({
@@ -113,7 +116,6 @@ export function Timeline({
   }
   function settle() {
     const i = nearest()
-    rail.current!.classList.remove('dragging')
     selected.current = i
     select(i)
     centre(i, true)

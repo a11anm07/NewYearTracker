@@ -770,7 +770,7 @@ option {
 /* The map is a single repeating plate. Its readout and input layer stay still. */
 .scene {
   position: relative;
-  height: clamp(410px, 32vw, 530px);
+  height: clamp(420px, min(40vw, 60svh, 100svh - 304px), 620px);
   background: #051335;
   overflow: clip;
   user-select: none;
@@ -780,7 +780,7 @@ option {
   inset: 0;
   overflow: clip;
   background: #0a1c42;
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
 }
 .globe {
   transform-origin: 0 0;
@@ -790,8 +790,8 @@ option {
 .globe:before {
   content: '';
   position: absolute;
-  inset: 0 -100%;
-  background: #091d41 url('./images/earth-at-night.jpg') repeat-x 0 0 / calc(100% / 3) 100%;
+  inset: 0 -200%;
+  background: #091d41 url('./images/earth-at-night.jpg') repeat-x 0 0 / calc(100% / 5) 100%;
   background-blend-mode: screen;
   transition: opacity 180ms ease;
 }
@@ -813,11 +813,11 @@ option {
 .globe:after {
   content: '';
   position: absolute;
-  inset: 0 -100%;
+  inset: 0 -200%;
   background-image:
     linear-gradient(to right, #b9ceff12 1px, transparent 1px),
     linear-gradient(to bottom, #b9ceff0e 1px, transparent 1px);
-  background-size: calc(100% / 72) calc(100% / 12);
+  background-size: calc(100% / 120) calc(100% / 12);
 }
 .atlas:after {
   content: '';
@@ -835,7 +835,7 @@ option {
 .scene:after {
   content: '';
   position: absolute;
-  inset: 86% 0 0;
+  inset: 91% 0 0;
   background: linear-gradient(transparent, var(--ink));
 }
 .map-city,
@@ -905,6 +905,15 @@ option {
   left: calc(50% - 6px);
   border: 6px solid transparent;
   border-top-color: #ffdaa6;
+}
+.map-marker[data-below='true'] span {
+  top: calc(100% + 19px);
+  bottom: auto;
+}
+.map-marker[data-below='true'] span:after {
+  top: auto;
+  bottom: 100%;
+  transform: rotate(180deg);
 }
 .focus,
 .map-hint {
@@ -983,7 +992,7 @@ option {
 }
 @media (max-width: 740px) {
   .scene {
-    height: 444px;
+    height: clamp(492px, 100svh - 316px, 580px);
   }
   .focus,
   .map-hint {
@@ -1017,15 +1026,14 @@ option {
     margin-top: 20px;
   }
   .atlas {
-    inset: 164px 0 8px;
-    mask-image: linear-gradient(transparent, #000 21%, #000 76%, transparent);
+    inset: 164px 0 28px;
   }
   .atlas:after {
     display: none;
   }
   .map-hint {
     font-size: 0.77rem;
-    bottom: 3%;
+    bottom: 8px;
     z-index: 1;
     pointer-events: none;
   }
@@ -1036,6 +1044,10 @@ option {
     font-size: 0.8rem;
     padding: 6px 11px;
     bottom: calc(100% + 16px);
+  }
+  .map-marker[data-below='true'] span {
+    top: calc(100% + 16px);
+    bottom: auto;
   }
 }
 @media (max-width: 370px) {
@@ -1130,7 +1142,7 @@ option {
 }
 @media (max-width: 740px) {
   .map-controls {
-    top: calc(50% + 78px);
+    top: calc(50% + 68px);
     right: 10px;
   }
   .map-controls button {

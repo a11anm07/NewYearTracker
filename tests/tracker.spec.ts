@@ -103,7 +103,9 @@ test('the landscape moves between stops, tracks the hand, then snaps to the rail
   const selected = page.locator('.stop[aria-current]')
   const stride = (await selected.boundingBox())!.width
   const left = () => page.locator('.globe').evaluate((el) => el.getBoundingClientRect().x)
+  const globeY = () => page.locator('.globe').evaluate((el) => el.getBoundingClientRect().y)
   const before = await left()
+  const initialY = await globeY()
   const timerY = (await page.getByRole('timer').boundingBox())!.y
   const touch = info.project.name === 'phone' ? await page.context().newCDPSession(page) : null
   if (touch)
@@ -122,11 +124,13 @@ test('the landscape moves between stops, tracks the hand, then snaps to the rail
   }
   await move(stride * 0.36)
   await expect.poll(left).toBeGreaterThan(before + 3)
+  expect(await globeY()).toBeCloseTo(initialY, 1)
   await expect(selected).toContainText('Perth')
   await move(stride * 1.2)
   await expect(selected).toContainText('Bangkok')
   await expect(map).toHaveAttribute('aria-valuetext', /Bangkok/)
   await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+  expect(await globeY()).toBeCloseTo(initialY, 1)
   expect((await page.getByRole('timer').boundingBox())!.y).toBeCloseTo(timerY, 0)
   if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   else await page.mouse.up()
@@ -136,6 +140,26 @@ test('the landscape moves between stops, tracks the hand, then snaps to the rail
   await page.getByRole('button', { name: 'Back to live' }).click()
   await expect.poll(left).toBeCloseTo(before, 0)
   await expect(page.locator('.map-marker')).toHaveText('Perth')
+})
+
+test('the overview fits the northern and southern stops without shifting vertically', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const atlas = (await page.locator('.atlas').boundingBox())!
+  const globe = page.locator('.globe')
+  const initialY = (await globe.boundingBox())!.y
+  for (const city of ['Chatham Islands', 'Nuuk', 'Buenos Aires', 'St. John’s']) {
+    const stop = page.getByRole('button', { name: new RegExp('^' + city + ',') })
+    await stop.evaluate((button: HTMLButtonElement) => button.click())
+    await expect(page.locator('.map-marker')).toHaveText(city)
+    expect((await globe.boundingBox())!.y).toBeCloseTo(initialY, 1)
+    for (const selector of ['.map-marker', '.map-marker span']) {
+      const box = (await page.locator(selector).boundingBox())!
+      expect(box.y).toBeGreaterThan(atlas.y + atlas.height * 0.1)
+      expect(box.y + box.height).toBeLessThan(atlas.y + atlas.height * 0.9)
+    }
+  }
 })
 
 test('horizontal trackpad movement accumulates and the map supports keyboard navigation', async ({
