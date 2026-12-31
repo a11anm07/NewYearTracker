@@ -1,5 +1,7 @@
 import {
   memo,
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -18,6 +20,7 @@ import {
   List,
   Search,
   Radio,
+  Star,
   X,
 } from 'lucide-react'
 import {
@@ -36,11 +39,14 @@ import {
   type Midnight,
   type Place,
 } from './schedule'
+import Favorites from './Favorites'
+import { FavoriteStar, useFavorites, type FavoritesState } from './useFavorites'
 import { Flag, Timeline } from './Timeline'
 import '@fontsource-variable/space-grotesk'
 import '@fontsource/barlow-condensed/600.css'
 import './style.css'
 
+const TownSearch = lazy(() => import('./TownSearch'))
 const local = Intl.DateTimeFormat().resolvedOptions().timeZone
 const zones = [...new Set([local, 'UTC', ...Intl.supportedValuesOf('timeZone')])].map((id) => ({
   id,
@@ -259,30 +265,41 @@ function PlaceRow({
   clock,
   open,
   done,
+  city,
+  favorites,
 }: {
+  city: string
+  favorites: FavoritesState
   place: Place
   clock: Clock
   open: () => void
   done: boolean
 }) {
   return (
-    <button className="place-row" onClick={open}>
-      <Flag code={place.code} />
-      <span className="place-desc">
-        <strong>{place.country}</strong>
-        <span>{place.cities.join(', ')}</span>
-      </span>
-      <span className="offset">{utcLabel(place.offset)}</span>
-      <span className="place-time">
-        <strong>{clock.time(place.at)}</strong>
-        <span>{clock.date(place.at)}</span>
-      </span>
-      {done ? (
-        <Check className="done" aria-label="Celebrated" size={18} />
-      ) : (
-        <ChevronRight size={18} />
-      )}
-    </button>
+    <div className="country-entry">
+      <button className="place-row" onClick={open}>
+        <Flag code={place.code} />
+        <span className="place-desc">
+          <strong>{place.country}</strong>
+          <span>{place.cities.join(', ')}</span>
+        </span>
+        <span className="offset">{utcLabel(place.offset)}</span>
+        <span className="place-time">
+          <strong>{clock.time(place.at)}</strong>
+          <span>{clock.date(place.at)}</span>
+        </span>
+        {done ? (
+          <Check className="done" aria-label="Celebrated" size={18} />
+        ) : (
+          <ChevronRight size={18} />
+        )}
+      </button>
+      <FavoriteStar
+        state={favorites}
+        favorite={{ city, zone: place.zones.find((z) => cityName(z) === city)! }}
+        labelName={place.country + ' ' + utcLabel(place.offset)}
+      />
+    </div>
   )
 }
 
@@ -293,7 +310,9 @@ const Countries = memo(function Countries({
   open,
   zone,
   year,
+  favorites,
 }: {
+  favorites: FavoritesState
   events: Midnight[]
   clock: Clock
   passedAt: number
@@ -360,22 +379,32 @@ const Countries = memo(function Countries({
         </div>
       </div>
       <div className="narrow">
-        {!results.length && (
-          <div className="empty">
-            <h2>No matches</h2>
-            <p>Try a different country or city.</p>
-            <button onClick={() => setQ('')}>Clear search</button>
-          </div>
+        {results.map((p) => {
+          const city = matchingCity(p, q)
+          return (
+            <PlaceRow
+              key={p.code + p.at}
+              place={p}
+              city={city}
+              favorites={favorites}
+              clock={clock}
+              done={p.at <= passedAt}
+              open={() => open(p, city)}
+            />
+          )
+        })}
+        {q.trim() && (
+          <Suspense fallback={<p role="status">Searching towns…</p>}>
+            <TownSearch
+              query={q}
+              state={favorites}
+              clock={clock}
+              passedAt={passedAt}
+              hasRows={!!results.length}
+              clear={() => setQ('')}
+            />
+          </Suspense>
         )}
-        {results.map((p) => (
-          <PlaceRow
-            key={p.code + p.at}
-            place={p}
-            clock={clock}
-            done={p.at <= passedAt}
-            open={() => open(p, matchingCity(p, q))}
-          />
-        ))}
       </div>
     </section>
   )
@@ -429,7 +458,8 @@ function App() {
   const live = events.find((e) => e.at === liveAt) ?? events[0]
 
   const [zone, setZone] = useState(local)
-  const [list, setList] = useState(false)
+  const [view, setView] = useState<'timeline' | 'countries' | 'favorites'>('timeline')
+  const favorites = useFavorites(events, year, subscribeClock)
   const [selection, setSelection] = useState<{ at: number; place?: Place; city?: string } | null>(
     null,
   )
@@ -450,7 +480,7 @@ function App() {
   )
   const jump = useCallback((place: Place, city: string) => {
     setSelection({ at: place.at, place, city })
-    setList(false)
+    setView('timeline')
     window.scrollTo(0, 0)
   }, [])
   const activeHighlight = selection?.at === event.at ? selection.place : undefined
@@ -477,26 +507,39 @@ function App() {
           </div>
           <nav aria-label="Views">
             <button
-              aria-pressed={!list}
+              aria-pressed={view === 'timeline'}
               onClick={() => {
-                if (!list) setSelection(null)
-                setList(false)
+                if (view === 'timeline') setSelection(null)
+                setView('timeline')
               }}
             >
               <Radio size={18} />
               Timeline
             </button>
-            <button aria-pressed={list} onClick={() => setList(true)}>
+            <button aria-pressed={view === 'countries'} onClick={() => setView('countries')}>
               <List size={18} />
               Countries
+            </button>
+            <button aria-pressed={view === 'favorites'} onClick={() => setView('favorites')}>
+              <Star size={18} />
+              Favorites
             </button>
           </nav>
           <ZoneMenu zone={zone} clock={clock} choose={setZone} />
         </div>
       </header>
       <main>
-        {list ? (
+        {view === 'favorites' ? (
+          <Favorites
+            state={favorites}
+            clock={clock}
+            display={zone}
+            passedAt={passedAt}
+            year={year}
+          />
+        ) : view === 'countries' ? (
           <Countries
+            favorites={favorites}
             events={events}
             clock={clock}
             open={jump}

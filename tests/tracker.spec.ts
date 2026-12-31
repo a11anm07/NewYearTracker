@@ -397,3 +397,69 @@ test('camera eases into zoom and honours reduced motion', async ({ page }) => {
   expect(instant).toHaveLength(1)
   expect(instant[0]).toBeCloseTo(2, 2)
 })
+
+test('saved towns alert once at their New Year across views and reloads', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'Notification', {
+      value: class {
+        static permission = 'granted'
+        static async requestPermission() {
+          return this.permission
+        }
+        constructor(title: string) {
+          document.body.append(
+            Object.assign(document.createElement('output'), { textContent: title }),
+          )
+        }
+      },
+    })
+  })
+  await page.reload()
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  const favorites = page.getByRole('button', { name: 'Favorites', exact: true })
+  const field = page.getByRole('searchbox')
+  await field.fill('Perth')
+  await page.locator('.country-entry .favorite-star').click()
+  await field.fill('Mandurah Australia')
+  await page.getByRole('button', { name: 'Add Mandurah to favorites' }).click()
+  await field.fill('My village')
+  await page.getByText(/Add it manually/).click()
+  await page.getByLabel('Town time zone').selectOption('Australia/Perth')
+  await page.getByText('Save town').click()
+  await favorites.click()
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Remove Perth from favorites' }).click()
+  await page.getByText('Enable alerts').click()
+  await expect(page.getByText('Alerts on')).toBeVisible()
+  await page.reload()
+  await favorites.click()
+  await expect(page.locator('.place-row')).toHaveCount(2)
+  await page.getByRole('button', { name: /Display time zone/ }).click()
+  await page.getByPlaceholder('Search time zones').fill('tokyo')
+  await page.getByRole('button', { name: 'Asia/Tokyo' }).click()
+  await expect(page.locator('.place-time strong')).toHaveText(['01:00', '01:00'])
+  await page.getByRole('button', { name: 'Timeline', exact: true }).click()
+  await page.clock.setFixedTime(new Date('2026-12-31T16:00:01Z'))
+  await expect(page.locator('output')).toHaveText([
+    'Happy New Year, Mandurah!',
+    'Happy New Year, My village!',
+  ])
+  await page.clock.setFixedTime(new Date('2026-12-31T16:01:01Z'))
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Bangkok')
+  await expect(page.locator('output')).toHaveCount(2)
+})
+
+test('country stars toggle independently of opening a regional midnight', async ({ page }) => {
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  await page.getByRole('searchbox').fill('New Zealand')
+  const stars = page.locator('.country-entry .favorite-star')
+  await expect(stars).toHaveCount(2)
+  await stars.first().click()
+  await expect(stars.first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(stars.last()).toHaveAttribute('aria-pressed', 'false')
+  await stars.last().click()
+  await stars.first().click()
+  await page.getByRole('button', { name: 'Favorites', exact: true }).click()
+  await expect(page.locator('.place-row')).toHaveCount(1)
+  await expect(page.locator('.place-row')).toContainText('Auckland')
+})

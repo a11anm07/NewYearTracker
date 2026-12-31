@@ -9,6 +9,8 @@ Follow New Year around the world in a responsive TypeScript and React app. The t
 - **Timeline** follows the next group of places to enter the new year. Drag, swipe, scroll horizontally or use the arrows to browse. When the map or strip has focus, use the arrow keys, Home or End. Select **Back to live** to resume tracking.
 - Each stop represents one instant. The heading gives an example place, and the list below shows all the countries and territories sharing that midnight. The UTC offset describes the destination. The times on the strip follow the display zone.
 - **Countries** searches country names and the cities or regions in the time-zone database. Sort by name or arrival time. A country with multiple midnights has a row for each one. Select a row to open it on the timeline.
+- In **Countries**, select the star on the right of a row to save its first city, or search for a specific town or city and star its match. For a missing town, enter its name, choose **Add it manually** and select the country and time zone. Open **Favorites** to see saved places in arrival order or remove them.
+- Select **Enable alerts** in Favorites and allow desktop notifications. Keep the tracker open in a supported browser on HTTPS or localhost with the device awake. Each saved place triggers an alert at its local January 1 midnight, independent of the display zone. Background throttling can delay alerts. After a pause of five minutes or more past midnight the tracker skips stale alerts. Favorites and alert preferences are stored in this browser.
 - The globe menu changes the display zone for the session. Reloading restores the device zone.
 
 ## Development
