@@ -1,17 +1,21 @@
 import { WorldMap, type MapHandle } from './WorldMap'
-import { useLayoutEffect, useRef, type ReactNode, type PointerEvent } from 'react'
+import { memo, useLayoutEffect, useMemo, useRef, type ReactNode, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, Radio } from 'lucide-react'
 import { cityName, featured, type Midnight, type Place, type calendar } from './schedule'
 
-const flags = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3/*.svg', {
+const flags = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3/??.svg', {
   query: '?url&no-inline',
   import: 'default',
   eager: true,
 })
-export function Flag({ code }: { code: string }) {
+export function Flag({ code, eager }: { code: string; eager?: boolean }) {
   return (
     <img
       className="flag"
+      width={32}
+      height={23}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       draggable={false}
       alt=""
       src={flags['../node_modules/flag-icons/flags/4x3/' + code.toLowerCase() + '.svg']}
@@ -31,7 +35,7 @@ type Props = {
   children: ReactNode
 }
 
-export function Timeline({
+export const Timeline = memo(function Timeline({
   events,
   index,
   live,
@@ -46,6 +50,7 @@ export function Timeline({
   const rail = useRef<HTMLDivElement>(null)
   const wheelTimer = useRef(0)
   const position = useRef(index)
+  const strideWidth = useRef(0)
   function setPosition(value: number) {
     position.current = value
     map.current?.slideTo(value)
@@ -59,7 +64,12 @@ export function Timeline({
   } | null>(null)
   const requested = useRef<number | null>(null)
   const selected = useRef(index)
-  const stride = () => rail.current!.children[0].getBoundingClientRect().width
+  const stride = () => {
+    if (strideWidth.current > 0) return strideWidth.current
+    const w = rail.current!.children[0].getBoundingClientRect().width
+    strideWidth.current = w
+    return w
+  }
   const progress = () =>
     Math.max(0, Math.min(events.length - 1, rail.current!.scrollLeft / stride()))
   const nearest = () => Math.round(progress())
@@ -76,8 +86,12 @@ export function Timeline({
     })
   }
   useLayoutEffect(() => {
-    const observer = new ResizeObserver(() => centre(selected.current, false))
+    const observer = new ResizeObserver(() => {
+      strideWidth.current = rail.current!.children[0].getBoundingClientRect().width
+      centre(selected.current, false)
+    })
     observer.observe(rail.current!)
+    strideWidth.current = rail.current!.children[0].getBoundingClientRect().width
     centre(index, false)
     return () => observer.disconnect()
   }, [])
@@ -162,6 +176,24 @@ export function Timeline({
       } as Record<string, number>
     )[key]
   }
+  const latest = useRef({ pointerDown, pointerMove, pointerUp, wheel, keyTarget, events, select })
+  latest.current = { pointerDown, pointerMove, pointerUp, wheel, keyTarget, events, select }
+  const slide = useMemo(
+    () => ({
+      start: (e: PointerEvent<HTMLDivElement>) => latest.current.pointerDown(e, 1),
+      move: (e: PointerEvent<HTMLDivElement>) => latest.current.pointerMove(e),
+      end: () => latest.current.pointerUp(),
+      wheel: (delta: number) => latest.current.wheel(delta),
+      key: (key: string) => {
+        const i = latest.current.keyTarget(key)
+        if (i === undefined) return false
+        if (latest.current.events[i]) latest.current.select(i)
+        return true
+      },
+    }),
+    [],
+  )
+  const mapTime = clock.date(events[index].at) + ' at ' + clock.time(events[index].at)
   return (
     <>
       <div className="scene">
@@ -171,19 +203,8 @@ export function Timeline({
           index={index}
           highlight={highlight}
           city={currentCity}
-          time={clock.date(events[index].at) + ' at ' + clock.time(events[index].at)}
-          slide={{
-            start: (e) => pointerDown(e, 1),
-            move: pointerMove,
-            end: pointerUp,
-            wheel,
-            key: (key) => {
-              const i = keyTarget(key)
-              if (i === undefined) return false
-              if (events[i]) select(i)
-              return true
-            },
-          }}
+          time={mapTime}
+          slide={slide}
         />
         {children}
       </div>
@@ -290,4 +311,4 @@ export function Timeline({
       </section>
     </>
   )
-}
+})

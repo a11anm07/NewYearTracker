@@ -56,36 +56,53 @@ export function cityLabels(
     { x: width - (mobile ? 28 : Math.max(width * 0.024, 16) + 21), y: height / 2, w: 30, h: 76 },
   ]
   const labels: Label[] = []
-  const free = (box: Box) =>
-    box.x - box.w > leftEdge &&
-    box.x + box.w < width - 5 &&
-    box.y - box.h > topEdge &&
-    box.y + box.h < bottom &&
-    !blocked.some((b) => Math.abs(b.x - box.x) < b.w + box.w && Math.abs(b.y - box.y) < b.h + box.h)
+  const maxRight = width - 5
+  const free = (bx: number, by: number, bw: number, bh: number) => {
+    if (bx - bw <= leftEdge || bx + bw >= maxRight || by - bh <= topEdge || by + bh >= bottom)
+      return false
+    for (let i = 0; i < blocked.length; i++) {
+      const b = blocked[i]
+      if (Math.abs(b.x - bx) < b.w + bw && Math.abs(b.y - by) < b.h + bh) return false
+    }
+    return true
+  }
+  const charW = mobile ? 3.2 : 4.1
+  const padW = mobile ? 4 : 5
   for (const c of cities) {
     if (labels.length >= 45) break
     const top = y + (centre.lat - c.lat) * scale
-    if (top < topEdge || top > bottom) continue
+    if (top <= topEdge + 5 || top >= bottom - 5) continue
     const left = x + (near(c.lon, centre.lon) - centre.lon) * scale
-    const dot = { x: left, y: top, w: 5, h: 5 }
-    if (!free(dot)) continue
+    if (left <= leftEdge + 5 || left >= maxRight - 5) continue
+    if (!free(left, top, 5, 5)) continue
     const name = c.name
     if (name === pin.name && Math.hypot(left - pinX, top - pinY) < scale) continue
-    const w = Math.max(name.length * (mobile ? 3.2 : 4.1) + (mobile ? 4 : 5), 16)
-    const text = [
-      { placement: 'bottom', x: left, y: top + 15, w, h: 10 },
-      { placement: 'top', x: left, y: top - 15, w, h: 10 },
-      { placement: 'right', x: left + w + 6, y: top, w, h: 10 },
-      { placement: 'left', x: left - w - 6, y: top, w, h: 10 },
-    ].find(free)
-    if (!text) continue
-    blocked.push(dot, text)
+    const w = Math.max(name.length * charW + padW, 16)
+    let placement = ''
+    let tx = left
+    let ty = top
+    if (free(left, top + 15, w, 10)) {
+      placement = 'bottom'
+      ty = top + 15
+    } else if (free(left, top - 15, w, 10)) {
+      placement = 'top'
+      ty = top - 15
+    } else if (free(left + w + 6, top, w, 10)) {
+      placement = 'right'
+      tx = left + w + 6
+    } else if (free(left - w - 6, top, w, 10)) {
+      placement = 'left'
+      tx = left - w - 6
+    } else {
+      continue
+    }
+    blocked.push({ x: left, y: top, w: 5, h: 5 }, { x: tx, y: ty, w, h: 10 })
     labels.push({
       id: name + ':' + c.lon + ':' + c.lat,
       left,
       top,
       name,
-      placement: text.placement,
+      placement,
     })
   }
   return labels

@@ -1,6 +1,6 @@
-import geography from './images/world.svg'
 import {
   memo,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -15,6 +15,7 @@ import { cityName, utcLabel, type Midnight, type Place } from './schedule'
 import { Plus, Minus, RotateCcw, MoveHorizontal, Move } from 'lucide-react'
 import { useMapMotion } from './useMapMotion'
 import { useMapNavigation, MAX_ZOOM, type SlideHandlers } from './useMapNavigation'
+import { GlobeRenderer, subscribeMapAssets } from './mapRenderer'
 const CityLayer = lazy(() => import('./CityLayer'))
 export type MapHandle = { slideTo: (value: number) => void }
 
@@ -25,6 +26,10 @@ const oceans = [
   { name: 'South Atlantic', lon: -16, lat: -27 },
   { name: 'Indian Ocean', lon: 75, lat: -18 },
 ]
+
+const posStyle = (p: { left: number; top: number }) => ({
+  transform: `translate3d(${p.left}px,${p.top}px,0) translate(-50%,-50%)`,
+})
 
 type Props = {
   events: Midnight[]
@@ -48,6 +53,8 @@ export const WorldMap = memo(function WorldMap({
   const [position, setPosition] = useState(index)
   useImperativeHandle(ref, () => ({ slideTo: setPosition }), [])
   const viewport = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const renderer = useRef<GlobeRenderer | null>(null)
   const [{ width, height }, resize] = useState({ width: 1200, height: 420 })
   useLayoutEffect(() => {
     const el = viewport.current!
@@ -101,19 +108,37 @@ export const WorldMap = memo(function WorldMap({
     baseScale,
   )
   const scale = baseScale * centre.zoom
-  // Rasterise the SVG at discrete resolutions. Only the compositor scales
-  // between levels, keeping fine coastlines sharp without repainting every frame.
-  const resolution = Math.min(12, 2 ** Math.round(Math.log2(centre.zoom)))
-  const worldWidth = 360 * baseScale * resolution
   const expanded = !!nav.detail
   const zoom = nav.detail?.zoom ?? 1
   const showCities = expanded && centre.zoom > 1.01
   const x = width * (mobile ? 0.5 : 0.71)
-  const pointStyle = ({ lon, lat }: Point) => ({
+
+  // Paint the viewport-sized map canvas synchronously with layout and whenever map assets load.
+  const drawState = useRef({ width, height, baseScale, x, y, centre })
+  drawState.current = { width, height, baseScale, x, y, centre }
+  useLayoutEffect(() => {
+    const el = canvas.current
+    if (!el) return
+    const r = renderer.current ?? (renderer.current = new GlobeRenderer())
+    r.draw(el, width, height, baseScale, x, y, centre)
+  }, [width, height, baseScale, x, y, centre])
+  useEffect(
+    () =>
+      subscribeMapAssets(() => {
+        const el = canvas.current
+        const r = renderer.current
+        if (!el || !r) return
+        const s = drawState.current
+        r.draw(el, s.width, s.height, s.baseScale, s.x, s.y, s.centre)
+      }),
+    [],
+  )
+
+  const pointPos = ({ lon, lat }: Point) => ({
     left: x + (near(lon, centre.lon) - centre.lon) * scale,
     top: y + (centre.lat - lat) * scale,
   })
-  const pin = pointStyle(target)
+  const pin = pointPos(target)
   const labelBelow = !expanded && pin.top < height * 0.1 + 60
   const showPinName =
     !expanded ||
@@ -132,13 +157,13 @@ export const WorldMap = memo(function WorldMap({
       top: pin.top + (labelBelow ? 38 : -38),
       span: Math.min(120, target.city.length * 4.7 + 26),
     },
-    ...together.map((p) => ({ ...pointStyle(p), span: 9 })),
+    ...together.map((p) => ({ ...pointPos(p), span: 9 })),
   ]
   const labels = showCities
     ? []
     : anchors.filter((p) => {
         if (p.index === index) return false
-        const mark = pointStyle(p)
+        const mark = pointPos(p)
         const span = p.city.length * 3.5 + 9
         if (
           mark.left < span + (mobile ? 0 : width * 0.46) ||
@@ -159,35 +184,25 @@ export const WorldMap = memo(function WorldMap({
   return (
     <>
       <div className="atlas" ref={viewport} aria-hidden="true" data-zoom={zoom.toFixed(2)}>
+        <canvas className="globe-canvas" ref={canvas} />
         <div
           className="globe"
-          data-resolution={resolution}
           style={{
-            width: worldWidth,
-            height: worldWidth / 2,
+            width: 360 * baseScale,
+            height: 180 * baseScale,
             transform:
               'translate3d(' +
               (x - (centre.lon + 180) * scale) +
               'px,' +
               (y + (centre.lat - 90) * scale) +
               'px,0) scale(' +
-              centre.zoom / resolution +
+              centre.zoom +
               ')',
           }}
-        >
-          {[-2, -1, 0, 1, 2].map((copy) => (
-            <img
-              key={copy}
-              alt=""
-              src={geography}
-              draggable={false}
-              style={{ left: copy * 100 + '%' }}
-            />
-          ))}
-        </div>
+        />
         {!showCities &&
           oceans.map((o) => {
-            const mark = pointStyle(o)
+            const mark = pointPos(o)
             if (
               mark.left < (mobile ? 60 : width * 0.46 + 60) ||
               mark.left > width - 60 ||
@@ -200,7 +215,7 @@ export const WorldMap = memo(function WorldMap({
             )
               return null
             return (
-              <span className="map-ocean" style={mark} key={o.name}>
+              <span className="map-ocean" style={posStyle(mark)} key={o.name}>
                 {o.name}
               </span>
             )
@@ -209,7 +224,7 @@ export const WorldMap = memo(function WorldMap({
           <span
             className="map-city"
             key={p.index}
-            style={pointStyle(p)}
+            style={posStyle(pointPos(p))}
             data-name={p.city === 'Baker and Howland Islands' ? 'Baker Island' : p.city}
           />
         ))}
@@ -225,9 +240,11 @@ export const WorldMap = memo(function WorldMap({
             />
           </Suspense>
         ) : (
-          together.map((p, i) => <i key={i} className="map-neighbour" style={pointStyle(p)} />)
+          together.map((p, i) => (
+            <i key={i} className="map-neighbour" style={posStyle(pointPos(p))} />
+          ))
         )}
-        <div className="map-marker" data-below={labelBelow} style={pin}>
+        <div className="map-marker" data-below={labelBelow} style={posStyle(pin)}>
           {showPinName && <span>{target.city}</span>}
         </div>
       </div>

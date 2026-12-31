@@ -55,9 +55,12 @@ export function useMapNavigation(
 
   // Capture wheel input only over the geographic area. Scrolling over the
   // countdown still moves the page. Trackpad pinches arrive as ctrl+wheel.
+  const latest = useRef({ slide, detail, zoomBy, pan })
+  latest.current = { slide, detail, zoomBy, pan }
   useLayoutEffect(() => {
     const el = element.current!
     function wheel(e: WheelEvent) {
+      const { slide, detail, zoomBy, pan } = latest.current
       const horizontal = !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)
       if (horizontal && !detail) {
         e.preventDefault()
@@ -78,7 +81,7 @@ export function useMapNavigation(
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
-  }, [slide, detail, scale, target.lat, target.lon])
+  }, [])
 
   function down(e: MapEvent) {
     if (e.button !== 0) return

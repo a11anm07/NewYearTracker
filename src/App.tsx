@@ -1,4 +1,12 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownAZ,
@@ -33,23 +41,78 @@ import '@fontsource-variable/manrope'
 import './style.css'
 
 const local = Intl.DateTimeFormat().resolvedOptions().timeZone
-const zones = [...new Set([local, 'UTC', ...Intl.supportedValuesOf('timeZone')])]
+const zones = [...new Set([local, 'UTC', ...Intl.supportedValuesOf('timeZone')])].map((id) => ({
+  id,
+  label: id === local ? 'Local time · ' + cityName(id) : id.replaceAll('_', ' '),
+  search: (id + ' ' + cityName(id)).toLowerCase(),
+}))
 const digits = (n: number) => String(n).padStart(2, '0')
 type Clock = ReturnType<typeof calendar>
 
-function ZoneMenu({
+// Single shared 1-second clock store so only the countdown ticks every second.
+let currentNow = Date.now()
+const clockListeners = new Set<() => void>()
+let clockTimer = 0
+
+function tickClock() {
+  currentNow = Date.now()
+  for (const listener of clockListeners) listener()
+}
+
+function subscribeClock(listener: () => void) {
+  if (!clockListeners.size) {
+    currentNow = Date.now()
+    clockTimer = window.setInterval(tickClock, 1000)
+    document.addEventListener('visibilitychange', tickClock)
+  }
+  clockListeners.add(listener)
+  return () => {
+    clockListeners.delete(listener)
+    if (!clockListeners.size) {
+      clearInterval(clockTimer)
+      clockTimer = 0
+      document.removeEventListener('visibilitychange', tickClock)
+    }
+  }
+}
+
+function useClock<T>(select: (now: number) => T): T {
+  return useSyncExternalStore(subscribeClock, () => select(currentNow))
+}
+
+const scheduleCache = new Map<number, Midnight[]>()
+function eventsFor(year: number) {
+  let list = scheduleCache.get(year)
+  if (!list) {
+    list = schedule(year)
+    scheduleCache.set(year, list)
+  }
+  return list
+}
+
+function latestPassed(events: Midnight[], now: number) {
+  let passed = -Infinity
+  for (let i = 0; i < events.length; i++) {
+    if (events[i].at <= now) passed = events[i].at
+    else break
+  }
+  return passed
+}
+
+const ZoneMenu = memo(function ZoneMenu({
   zone,
+  clock,
   choose,
-  now,
 }: {
   zone: string
+  clock: Clock
   choose: (value: string) => void
-  now: number
 }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+  const minuteBucket = useClock((now) => Math.floor(now / minute))
   useEffect(() => {
     if (!open) return
     function dismiss(e: Event) {
@@ -62,9 +125,11 @@ function ZoneMenu({
       document.removeEventListener('focusin', dismiss)
     }
   }, [open])
-  const results = zones.filter((z) =>
-    (z + ' ' + cityName(z)).toLowerCase().includes(q.trim().toLowerCase()),
-  )
+  const results = useMemo(() => {
+    if (!open) return []
+    const term = q.trim().toLowerCase()
+    return term ? zones.filter((z) => z.search.includes(term)) : zones
+  }, [open, q])
   return (
     <div
       className="zone"
@@ -77,6 +142,7 @@ function ZoneMenu({
       }}
     >
       <button
+        ref={button}
         className="zone-toggle"
         aria-expanded={open}
         onClick={() => {
@@ -87,7 +153,7 @@ function ZoneMenu({
       >
         <Globe2 size={18} />
         <span>{cityName(zone)}</span>
-        <b>{calendar(zone).time(now)}</b>
+        <b>{clock.time(minuteBucket * minute)}</b>
         <ChevronDown size={15} />
       </button>
       {open && (
@@ -104,15 +170,15 @@ function ZoneMenu({
           <div className="options">
             {results.map((z) => (
               <button
-                key={z}
+                key={z.id}
                 onClick={() => {
-                  choose(z)
+                  choose(z.id)
                   setOpen(false)
                   button.current?.focus()
                 }}
               >
-                <span>{z === local ? 'Local time · ' + cityName(z) : z.replaceAll('_', ' ')}</span>
-                {z === zone && <Check size={16} />}
+                <span>{z.label}</span>
+                {z.id === zone && <Check size={16} />}
               </button>
             ))}
             {!results.length && <p>No time zones found</p>}
@@ -121,7 +187,8 @@ function ZoneMenu({
       )}
     </div>
   )
-}
+})
+
 function Countdown({ ms }: { ms: number }) {
   const parts = remaining(ms)
   const labels = ['Days', 'Hours', 'Minutes', 'Seconds']
@@ -141,21 +208,21 @@ function Countdown({ ms }: { ms: number }) {
     </div>
   )
 }
-function Readout({
+
+const Readout = memo(function Readout({
   event,
-  now,
   year,
   clock,
   highlight,
   highlightCity,
 }: {
   event: Midnight
-  now: number
   year: number
   clock: Clock
   highlight?: Place
   highlightCity?: string
 }) {
+  const now = useClock((t) => t)
   const focus = featured(event)
   const place = highlight ?? focus.place
   const city = highlightCity ?? focus.city
@@ -167,7 +234,7 @@ function Readout({
   return (
     <div className="focus">
       <h1 key={event.at} className={title.length > 23 ? 'wide' : ''}>
-        <Flag code={place.code} />
+        <Flag code={place.code} eager />
         <span>{title}</span>
       </h1>
       <p>
@@ -181,18 +248,18 @@ function Readout({
       )}
     </div>
   )
-}
+})
 
 function PlaceRow({
   place,
   clock,
   open,
-  now,
+  done,
 }: {
   place: Place
   clock: Clock
   open: () => void
-  now: number
+  done: boolean
 }) {
   return (
     <button className="place-row" onClick={open}>
@@ -206,7 +273,7 @@ function PlaceRow({
         <strong>{clock.time(place.at)}</strong>
         <span>{clock.date(place.at)}</span>
       </span>
-      {place.at <= now ? (
+      {done ? (
         <Check className="done" aria-label="Celebrated" size={18} />
       ) : (
         <ChevronRight size={18} />
@@ -218,14 +285,14 @@ function PlaceRow({
 const Countries = memo(function Countries({
   events,
   clock,
-  now,
+  passedAt,
   open,
   zone,
   year,
 }: {
   events: Midnight[]
   clock: Clock
-  now: number
+  passedAt: number
   open: (place: Place, city: string) => void
   zone: string
   year: number
@@ -283,7 +350,7 @@ const Countries = memo(function Countries({
           key={p.code + p.at}
           place={p}
           clock={clock}
-          now={now}
+          done={p.at <= passedAt}
           open={() => open(p, matchingCity(p, q))}
         />
       ))}
@@ -291,26 +358,59 @@ const Countries = memo(function Countries({
   )
 })
 
+const Together = memo(function Together({
+  event,
+  clock,
+  arrived,
+}: {
+  event: Midnight
+  clock: Clock
+  arrived: boolean
+}) {
+  return (
+    <section className="together wrap">
+      <div className="section-title">
+        <h2>
+          {arrived ? 'Celebrated at ' : 'Celebrating at '}
+          {clock.time(event.at)}
+        </h2>
+        <span>{utcLabel(event.offset)}</span>
+      </div>
+      <div className="group">
+        {event.places.map((p) => (
+          <div className="place" key={p.code}>
+            <Flag code={p.code} />
+            <div className="place-desc">
+              <strong>{p.country}</strong>
+              <span>{p.cities.join(', ')}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+})
+
 function App() {
-  const [now, setNow] = useState(Date.now)
+  // Only re-render App when the year, live midnight, or most-recent arrived midnight changes.
+  const phase = useClock((now) => {
+    const y = eventYear(now)
+    const list = eventsFor(y)
+    return `${y}:${liveMidnight(list, now).at}:${latestPassed(list, now)}`
+  })
+  const [yearStr, liveAtStr, passedAtStr] = phase.split(':')
+  const year = Number(yearStr)
+  const liveAt = Number(liveAtStr)
+  const passedAt = Number(passedAtStr)
+  const events = eventsFor(year)
+  const live = events.find((e) => e.at === liveAt) ?? events[0]
+
   const [zone, setZone] = useState(local)
   const [list, setList] = useState(false)
   const [selection, setSelection] = useState<{ at: number; place?: Place; city?: string } | null>(
     null,
   )
-  useEffect(() => {
-    const tick = () => setNow(Date.now())
-    const timer = setInterval(tick, 1000)
-    document.addEventListener('visibilitychange', tick)
-    return () => {
-      clearInterval(timer)
-      document.removeEventListener('visibilitychange', tick)
-    }
-  }, [])
-  const year = eventYear(now)
-  const events = useMemo(() => schedule(year), [year])
   const clock = useMemo(() => calendar(zone), [zone])
-  const live = liveMidnight(events, now)
   const lastLive = useRef(live.at)
   useEffect(() => {
     if (lastLive.current !== live.at) {
@@ -321,13 +421,29 @@ function App() {
   }, [live.at])
   const event = events.find((e) => e.at === selection?.at) ?? live
   const index = events.indexOf(event)
-  const choose = (i: number) => setSelection(events[i] === live ? null : { at: events[i].at })
-  function jump(place: Place, city: string) {
+  const choose = useCallback(
+    (i: number) => setSelection(events[i] === live ? null : { at: events[i].at }),
+    [events, live],
+  )
+  const jump = useCallback((place: Place, city: string) => {
     setSelection({ at: place.at, place, city })
     setList(false)
     window.scrollTo(0, 0)
-  }
-  const places = event.places
+  }, [])
+  const activeHighlight = selection?.at === event.at ? selection.place : undefined
+  const activeCity = selection?.at === event.at ? selection.city : undefined
+  const readout = useMemo(
+    () => (
+      <Readout
+        event={event}
+        year={year}
+        clock={clock}
+        highlight={activeHighlight}
+        highlightCity={activeCity}
+      />
+    ),
+    [event, year, clock, activeHighlight, activeCity],
+  )
   return (
     <>
       <header>
@@ -352,12 +468,19 @@ function App() {
               Countries
             </button>
           </nav>
-          <ZoneMenu zone={zone} choose={setZone} now={now} />
+          <ZoneMenu zone={zone} clock={clock} choose={setZone} />
         </div>
       </header>
       <main>
         {list ? (
-          <Countries events={events} clock={clock} open={jump} now={now} zone={zone} year={year} />
+          <Countries
+            events={events}
+            clock={clock}
+            open={jump}
+            passedAt={passedAt}
+            zone={zone}
+            year={year}
+          />
         ) : (
           <>
             <Timeline
@@ -365,41 +488,15 @@ function App() {
               index={index}
               live={events.indexOf(live)}
               key={year}
-              currentCity={selection?.at === event.at ? selection.city : undefined}
-              highlight={selection?.at === event.at ? selection.place : undefined}
+              currentCity={activeCity}
+              highlight={activeHighlight}
               select={choose}
               clock={clock}
               zone={zone}
             >
-              <Readout
-                event={event}
-                year={year}
-                clock={clock}
-                now={now}
-                highlight={selection?.at === event.at ? selection.place : undefined}
-                highlightCity={selection?.at === event.at ? selection.city : undefined}
-              />
+              {readout}
             </Timeline>
-            <section className="together wrap">
-              <div className="section-title">
-                <h2>
-                  {event.at > now ? 'Celebrating at ' : 'Celebrated at '}
-                  {clock.time(event.at)}
-                </h2>
-                <span>{utcLabel(event.offset)}</span>
-              </div>
-              <div className="group">
-                {places.map((p) => (
-                  <div className="place" key={p.code}>
-                    <Flag code={p.code} />
-                    <div className="place-desc">
-                      <strong>{p.country}</strong>
-                      <span>{p.cities.join(', ')}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <Together event={event} clock={clock} arrived={event.at <= passedAt} />
           </>
         )}
       </main>
