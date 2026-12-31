@@ -48,4 +48,4 @@ The scene follows [Yr’s Sky view](https://hjelp.yr.no/hc/no/articles/115005325
 
 The zoom view loads a local selection of cities and towns from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Labels use each zone’s offset at New Year and appear as space allows. Run `npm run update-cities` after refreshing the time zones to regenerate the selection from the cities500 extract. This downloads the source archive. To use a local copy, run `npm run update-cities -- /path/to/cities500.zip`.
 
-Manrope, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.
+Space Grotesk, Barlow Condensed, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.
