@@ -152,12 +152,22 @@ const aliases: Record<string, string> = {
   TW: 'Taiwan',
 }
 
+const searchTerms = new WeakMap<Place, string[]>()
+
 function normalize(text: string) {
   return text
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9+]+/g, '')
+}
+function termsFor(place: Place) {
+  let terms = searchTerms.get(place)
+  if (!terms) {
+    terms = [place.country, ...place.cities, aliases[place.code] ?? ''].map(normalize)
+    searchTerms.set(place, terms)
+  }
+  return terms
 }
 export function matches(place: Place, query: string) {
   if (!query.trim()) return true
@@ -167,12 +177,7 @@ export function matches(place: Place, query: string) {
     const exact = placesByShortName[term]
     if (exact) return place.code === exact
   }
-  return (
-    place.code.toLowerCase() === term ||
-    [place.country, ...place.cities, aliases[place.code] ?? ''].some((name) =>
-      normalize(name).includes(term),
-    )
-  )
+  return place.code.toLowerCase() === term || termsFor(place).some((name) => name.includes(term))
 }
 
 const placesByShortName: Record<string, string> = {
@@ -236,13 +241,25 @@ const landmarks = [
   'Baker and Howland Islands',
 ]
 
+const featuredCache = new WeakMap<Midnight, { place: Place; city: string }>()
+
 export function featured(event: Midnight) {
+  const cached = featuredCache.get(event)
+  if (cached) return cached
+  let result: { place: Place; city: string } | undefined
   for (const city of landmarks) {
     const place = event.places.find((p) => p.cities.includes(city))
-    if (place) return { place, city }
+    if (place) {
+      result = { place, city }
+      break
+    }
   }
-  const place = event.places[0]
-  return { place, city: place.cities[0] }
+  if (!result) {
+    const place = event.places[0]
+    result = { place, city: place.cities[0] }
+  }
+  featuredCache.set(event, result)
+  return result
 }
 
 export function calendar(timeZone: string) {
