@@ -804,6 +804,12 @@ option {
   position: absolute;
   pointer-events: none;
 }
+.map-overlays,
+.detail-cities {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .atlas:after {
   content: '';
   position: absolute;
