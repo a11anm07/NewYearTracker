@@ -5,6 +5,7 @@ Follow New Year around the world in a responsive TypeScript and React app. The t
 ## Use the tracker
 
 - **World map** moves with your finger or mouse. Drag right to follow later midnights westward or left to revisit earlier ones. The gold label identifies the selected place. Smaller gold dots mark other reference locations sharing that midnight. Nearby labels provide context.
+- **Zoom** using the map buttons, mouse wheel, double-click or a two-finger pinch. While zoomed, drag to pan across cities sharing the selected midnight. Reset the map or choose another stop to resume sliding. With the map focused, use `+` and `-` to zoom and `0` or Escape to reset.
 - **Timeline** follows the next group of places to enter the new year. Drag, swipe, scroll horizontally or use the arrows to browse. When the map or strip has focus, use the arrow keys, Home or End. Select **Back to live** to resume tracking.
 - Each stop represents one instant. The heading gives an example place, and the list below shows all the countries and territories sharing that midnight. The UTC offset describes the destination. The times on the strip follow the display zone.
 - **Countries** searches country names and the cities or regions in the time-zone database. Sort by name or arrival time. A country with multiple midnights has a row for each one. Select a row to open it on the timeline.
@@ -45,4 +46,6 @@ The scene follows [Yr’s Sky view](https://hjelp.yr.no/hc/no/articles/115005325
 
 [Earth at Night](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) is NASA’s 2016 Black Marble composite. City lights are background geography, independent of the live schedule. The reference coordinates come from IANA’s `zone.tab`, with Baker Island added for the final stop. Coastlines and national boundaries come from [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Run `npm run build-map` to regenerate the SVG using D3’s equirectangular projection. The map wraps at the date line and uses no external tile service.
 
- Manrope, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.
+The zoom view loads a local selection of cities and towns from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Labels use each zone’s offset at New Year and appear as space allows. Run `npm run update-cities` after refreshing the time zones to regenerate the selection from the cities500 extract. This downloads the source archive. To use a local copy, run `npm run update-cities -- /path/to/cities500.zip`.
+
+Manrope, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.

@@ -12,7 +12,7 @@ const draw = geoPath(projection).digits(0)
 const land = feature(atlas, atlas.objects.land)
 const borders = mesh(atlas, atlas.objects.countries, (a, b) => a !== b)
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7200 3600">
-<path fill="#27386b" stroke="#7389be" stroke-width="2" stroke-linejoin="round" d="${draw(land)}"/>
-<path fill="none" stroke="#8196c9" stroke-opacity=".65" stroke-width="1.7" d="${draw(borders)}"/>
+<path fill="#27386b" stroke="#7389be" stroke-width=".65" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="${draw(land)}"/>
+<path fill="none" stroke="#8196c9" stroke-opacity=".65" stroke-width=".55" vector-effect="non-scaling-stroke" d="${draw(borders)}"/>
 </svg>`
 writeFileSync(new URL('../src/images/world.svg', import.meta.url), svg)

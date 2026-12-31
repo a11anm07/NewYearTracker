@@ -1,3 +1,4 @@
+import { citiesAt, cityLabels } from '../src/cities.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { cameraPath, interpolate, landmarksFor, near, pointFor } from '../src/geography.ts'
@@ -40,4 +41,29 @@ test('the camera travels continuously west, including fractional time zones', ()
     assert.ok(Math.abs((from.lat + to.lat) / 2 - mid.lat) < 1e-8)
   }
   assert.deepEqual(interpolate(path, path.length - 1), path.at(-1))
+})
+
+test('extra city names follow the New Year offset of their IANA zones', () => {
+  const inOffset = (offset: number) =>
+    citiesAt(events.find((e) => e.offset === offset)!).map((p) => p.name)
+  assert.ok(inOffset(0).includes('Manchester'))
+  assert.ok(!inOffset(0).includes('Paris'))
+  assert.ok(inOffset(420).includes('Chiang Mai'))
+  assert.ok(inOffset(480).includes('Bunbury'))
+  assert.ok(!inOffset(480).includes('Sydney'))
+  assert.ok(inOffset(660).includes('Sydney'))
+})
+test('displayed city names are unique near the pin and clear of the zoom buttons', () => {
+  const event = events.find((e) => e.offset === 420)!
+  const pin = {
+    ...pointFor(
+      event.places.find((p) => p.code === 'TH')!,
+      'Bangkok',
+    ),
+    name: 'Bangkok',
+  }
+  const names = cityLabels(citiesAt(event), pin, 18, 375, 272, pin)
+  assert.ok(names.length > 2)
+  assert.ok(!names.some((l) => l.name === pin.name))
+  for (const label of names) assert.ok(label.left < 315 || Math.abs(label.top - 136) > 76)
 })

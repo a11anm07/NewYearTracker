@@ -1,6 +1,6 @@
-import { WorldMap } from './WorldMap'
-import { useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react'
-import { ChevronLeft, ChevronRight, Radio, MoveHorizontal } from 'lucide-react'
+import { WorldMap, type MapHandle } from './WorldMap'
+import { useLayoutEffect, useRef, type ReactNode, type PointerEvent } from 'react'
+import { ChevronLeft, ChevronRight, Radio } from 'lucide-react'
 import { cityName, featured, type Midnight, type Place, type calendar } from './schedule'
 
 const flags = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3/*.svg', {
@@ -42,9 +42,14 @@ export function Timeline({
   highlight,
   children,
 }: Props) {
-  const map = useRef<HTMLDivElement>(null)
+  const map = useRef<MapHandle>(null)
   const rail = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState(index)
+  const wheelTimer = useRef(0)
+  const position = useRef(index)
+  function setPosition(value: number) {
+    position.current = value
+    map.current?.slideTo(value)
+  }
   const drag = useRef<{
     x: number
     left: number
@@ -76,7 +81,7 @@ export function Timeline({
   useLayoutEffect(() => {
     if (index !== selected.current) {
       selected.current = index
-      centre(index, Math.abs(index - position) <= 4)
+      centre(index, Math.abs(index - position.current) <= 4)
     }
   }, [index])
   function onScroll() {
@@ -95,32 +100,24 @@ export function Timeline({
   }
   // Preserve trackpad deltas smaller than one snap interval. Vertical wheel
   // input continues to scroll the page.
-  useLayoutEffect(() => {
-    const target = map.current!
+  useLayoutEffect(() => () => clearTimeout(wheelTimer.current), [])
+  function wheel(delta: number) {
+    requested.current = null
     const strip = rail.current!
-    let timeout: number
-    function wheel(e: WheelEvent) {
-      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
-      e.preventDefault()
-      requested.current = null
-      strip.classList.add('dragging')
-      strip.scrollLeft += e.deltaX
-      clearTimeout(timeout)
-      timeout = window.setTimeout(() => {
-        if (drag.current?.moved) return
-        const i = nearest()
-        strip.classList.remove('dragging')
-        centre(i, true)
-        selected.current = i
-        select(i)
-      }, 100)
-    }
-    target.addEventListener('wheel', wheel, { passive: false })
-    return () => {
-      clearTimeout(timeout)
-      target.removeEventListener('wheel', wheel)
-    }
-  }, [events, live])
+    strip.classList.add('dragging')
+    strip.scrollLeft += delta
+    clearTimeout(wheelTimer.current)
+    wheelTimer.current = window.setTimeout(() => {
+      if (!drag.current?.moved) settle()
+    }, 110)
+  }
+  function settle() {
+    const i = nearest()
+    rail.current!.classList.remove('dragging')
+    selected.current = i
+    select(i)
+    centre(i, true)
+  }
   // The map follows the hand westwards. The strip scrolls normally, so its
   // time labels move the other way. Both gestures drive the same scrollLeft.
   function pointerDown(e: PointerEvent<HTMLDivElement>, direction: number) {
@@ -134,7 +131,6 @@ export function Timeline({
       moved: false,
       id: e.pointerId,
     }
-    if (direction > 0) e.currentTarget.setPointerCapture(e.pointerId)
   }
   function pointerMove(e: PointerEvent<HTMLDivElement>) {
     const d = drag.current
@@ -148,15 +144,8 @@ export function Timeline({
     }
     rail.current!.scrollLeft = d.left + dx * d.direction
   }
-  function pointerUp(e: PointerEvent<HTMLDivElement>) {
-    if (drag.current?.id !== e.pointerId) return
-    if (drag.current.moved) {
-      const i = nearest()
-      rail.current!.classList.remove('dragging')
-      selected.current = i
-      select(i)
-      centre(i, true)
-    }
+  function pointerUp() {
+    if (drag.current?.moved) settle()
     drag.current = null
   }
   function keyTarget(key: string) {
@@ -175,47 +164,26 @@ export function Timeline({
     <>
       <div className="scene">
         <WorldMap
+          ref={map}
           events={events}
           index={index}
-          position={position}
           highlight={highlight}
           city={currentCity}
-        />
-        {children}
-        <div className="map-hint">
-          <MoveHorizontal size={19} />{' '}
-          {index === events.length - 1
-            ? 'Drag left for earlier midnights'
-            : 'Drag right for later midnights'}
-        </div>
-        <div
-          className="map-gesture"
-          ref={map}
-          role="slider"
-          aria-label="World map, midnight timeline"
-          aria-valuemin={1}
-          aria-valuemax={events.length}
-          aria-valuenow={index + 1}
-          aria-valuetext={
-            (currentCity ?? featured(events[index]).city) +
-            ', ' +
-            clock.date(events[index].at) +
-            ' at ' +
-            clock.time(events[index].at)
-          }
-          tabIndex={0}
-          onPointerDown={(e) => pointerDown(e, 1)}
-          onPointerMove={pointerMove}
-          onPointerUp={pointerUp}
-          onPointerCancel={pointerUp}
-          onKeyDown={(e) => {
-            const i = keyTarget(e.key)
-            if (i !== undefined) {
-              e.preventDefault()
+          time={clock.date(events[index].at) + ' at ' + clock.time(events[index].at)}
+          slide={{
+            start: (e) => pointerDown(e, 1),
+            move: pointerMove,
+            end: pointerUp,
+            wheel,
+            key: (key) => {
+              const i = keyTarget(key)
+              if (i === undefined) return false
               if (events[i]) select(i)
-            }
+              return true
+            },
           }}
         />
+        {children}
       </div>
       <section className="timeline wrap" aria-label="Midnight timeline">
         <div className="timeline-top">

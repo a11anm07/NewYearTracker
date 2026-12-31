@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "update-zones": "python3 scripts/update-zones.py",
     "test:e2e": "npm run build && playwright test",
-    "build-map": "node scripts/build-map.mjs"
+    "build-map": "node scripts/build-map.mjs",
+    "update-cities": "python3 scripts/update-cities.py"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
