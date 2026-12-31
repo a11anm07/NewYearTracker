@@ -1,112 +1,157 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T16:21:43.579676+00:00",
+  "generatedAt": "2026-12-31T21:13:38.771258+00:00",
   "title": "Design System: New Year Tracker",
   "extensions": {
     "colorMeta": {
       "ink": {
         "displayName": "Ink",
-        "canonical": "#091433",
+        "canonical": "#081918",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0222 266.2)",
-          "oklch(26% 0.0443 266.2)",
-          "oklch(38% 0.0570 266.2)",
-          "oklch(49% 0.0633 266.2)",
-          "oklch(61% 0.0633 266.2)",
-          "oklch(72% 0.0570 266.2)",
-          "oklch(84% 0.0411 266.2)",
-          "oklch(95% 0.0152 266.2)"
+          "oklch(15% 0.0062 190.5)",
+          "oklch(26% 0.0115 190.5)",
+          "oklch(38% 0.0166 190.5)",
+          "oklch(49% 0.0205 190.5)",
+          "oklch(61% 0.0231 190.5)",
+          "oklch(72% 0.0217 190.5)",
+          "oklch(84% 0.0166 190.5)",
+          "oklch(95% 0.0051 190.5)"
         ]
       },
-      "sky": {
-        "displayName": "Sky",
-        "canonical": "#051335",
+      "ocean": {
+        "displayName": "Ocean",
+        "canonical": "#0a2425",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0244 264.2)",
-          "oklch(26% 0.0488 264.2)",
-          "oklch(38% 0.0628 264.2)",
-          "oklch(49% 0.0697 264.2)",
-          "oklch(61% 0.0697 264.2)",
-          "oklch(72% 0.0628 264.2)",
-          "oklch(84% 0.0453 264.2)",
-          "oklch(95% 0.0167 264.2)"
+          "oklch(15% 0.0085 198.7)",
+          "oklch(26% 0.0158 198.7)",
+          "oklch(38% 0.0227 198.7)",
+          "oklch(49% 0.0281 198.7)",
+          "oklch(61% 0.0316 198.7)",
+          "oklch(72% 0.0297 198.7)",
+          "oklch(84% 0.0227 198.7)",
+          "oklch(95% 0.0069 198.7)"
+        ]
+      },
+      "land": {
+        "displayName": "Land",
+        "canonical": "#26534e",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0136 185.9)",
+          "oklch(26% 0.0252 185.9)",
+          "oklch(38% 0.0363 185.9)",
+          "oklch(49% 0.0449 185.9)",
+          "oklch(61% 0.0505 185.9)",
+          "oklch(72% 0.0475 185.9)",
+          "oklch(84% 0.0363 185.9)",
+          "oklch(95% 0.0111 185.9)"
+        ]
+      },
+      "coast": {
+        "displayName": "Coast",
+        "canonical": "#78a999",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0155 172.3)",
+          "oklch(26% 0.0287 172.3)",
+          "oklch(38% 0.0414 172.3)",
+          "oklch(49% 0.0511 172.3)",
+          "oklch(61% 0.0575 172.3)",
+          "oklch(72% 0.0540 172.3)",
+          "oklch(84% 0.0414 172.3)",
+          "oklch(95% 0.0126 172.3)"
+        ]
+      },
+      "border": {
+        "displayName": "Border",
+        "canonical": "#5f9186",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0153 179.0)",
+          "oklch(26% 0.0282 179.0)",
+          "oklch(38% 0.0407 179.0)",
+          "oklch(49% 0.0503 179.0)",
+          "oklch(61% 0.0565 179.0)",
+          "oklch(72% 0.0531 179.0)",
+          "oklch(84% 0.0407 179.0)",
+          "oklch(95% 0.0124 179.0)"
         ]
       },
       "panel": {
         "displayName": "Panel",
-        "canonical": "#152345",
+        "canonical": "#142f2b",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0233 265.3)",
-          "oklch(26% 0.0465 265.3)",
-          "oklch(38% 0.0598 265.3)",
-          "oklch(49% 0.0665 265.3)",
-          "oklch(61% 0.0665 265.3)",
-          "oklch(72% 0.0598 265.3)",
-          "oklch(84% 0.0432 265.3)",
-          "oklch(95% 0.0160 265.3)"
+          "oklch(15% 0.0092 183.1)",
+          "oklch(26% 0.0170 183.1)",
+          "oklch(38% 0.0245 183.1)",
+          "oklch(49% 0.0303 183.1)",
+          "oklch(61% 0.0340 183.1)",
+          "oklch(72% 0.0320 183.1)",
+          "oklch(84% 0.0245 183.1)",
+          "oklch(95% 0.0075 183.1)"
         ]
       },
       "line": {
         "displayName": "Line",
-        "canonical": "#263351",
+        "canonical": "#29413d",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0198 265.6)",
-          "oklch(26% 0.0395 265.6)",
-          "oklch(38% 0.0508 265.6)",
-          "oklch(49% 0.0565 265.6)",
-          "oklch(61% 0.0565 265.6)",
-          "oklch(72% 0.0508 265.6)",
-          "oklch(84% 0.0367 265.6)",
-          "oklch(95% 0.0136 265.6)"
+          "oklch(15% 0.0083 182.9)",
+          "oklch(26% 0.0153 182.9)",
+          "oklch(38% 0.0221 182.9)",
+          "oklch(49% 0.0273 182.9)",
+          "oklch(61% 0.0307 182.9)",
+          "oklch(72% 0.0288 182.9)",
+          "oklch(84% 0.0221 182.9)",
+          "oklch(95% 0.0067 182.9)"
         ]
       },
-      "snow": {
-        "displayName": "Snow",
-        "canonical": "#f6f8ff",
+      "ivory": {
+        "displayName": "Ivory",
+        "canonical": "#f8f5e9",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0033 273.4)",
-          "oklch(26% 0.0067 273.4)",
-          "oklch(38% 0.0086 273.4)",
-          "oklch(49% 0.0095 273.4)",
-          "oklch(61% 0.0095 273.4)",
-          "oklch(72% 0.0086 273.4)",
-          "oklch(84% 0.0062 273.4)",
-          "oklch(95% 0.0023 273.4)"
+          "oklch(15% 0.0044 95.2)",
+          "oklch(26% 0.0081 95.2)",
+          "oklch(38% 0.0116 95.2)",
+          "oklch(49% 0.0144 95.2)",
+          "oklch(61% 0.0162 95.2)",
+          "oklch(72% 0.0152 95.2)",
+          "oklch(84% 0.0116 95.2)",
+          "oklch(95% 0.0036 95.2)"
         ]
       },
       "muted": {
         "displayName": "Muted",
-        "canonical": "#adbbd9",
+        "canonical": "#a7bfb7",
         "role": "neutral",
         "tonalRamp": [
-          "oklch(15% 0.0159 265.5)",
-          "oklch(26% 0.0318 265.5)",
-          "oklch(38% 0.0409 265.5)",
-          "oklch(49% 0.0454 265.5)",
-          "oklch(61% 0.0454 265.5)",
-          "oklch(72% 0.0409 265.5)",
-          "oklch(84% 0.0295 265.5)",
-          "oklch(95% 0.0109 265.5)"
+          "oklch(15% 0.0077 173.5)",
+          "oklch(26% 0.0142 173.5)",
+          "oklch(38% 0.0205 173.5)",
+          "oklch(49% 0.0254 173.5)",
+          "oklch(61% 0.0285 173.5)",
+          "oklch(72% 0.0268 173.5)",
+          "oklch(84% 0.0205 173.5)",
+          "oklch(95% 0.0063 173.5)"
         ]
       },
-      "lavender": {
-        "displayName": "Lavender",
-        "canonical": "#c6beff",
+      "amber": {
+        "displayName": "Amber",
+        "canonical": "#ffbb55",
         "role": "primary",
         "tonalRamp": [
-          "oklch(15% 0.0317 289.9)",
-          "oklch(26% 0.0634 289.9)",
-          "oklch(38% 0.0815 289.9)",
-          "oklch(49% 0.0906 289.9)",
-          "oklch(61% 0.0906 289.9)",
-          "oklch(72% 0.0815 289.9)",
-          "oklch(84% 0.0589 289.9)",
-          "oklch(95% 0.0217 289.9)"
+          "oklch(15% 0.0379 74.6)",
+          "oklch(26% 0.0703 74.6)",
+          "oklch(38% 0.1012 74.6)",
+          "oklch(49% 0.1251 74.6)",
+          "oklch(61% 0.1405 74.6)",
+          "oklch(72% 0.1321 74.6)",
+          "oklch(84% 0.1012 74.6)",
+          "oklch(95% 0.0309 74.6)"
         ]
       },
       "mint": {
@@ -114,29 +159,29 @@
         "canonical": "#8ee4c9",
         "role": "secondary",
         "tonalRamp": [
-          "oklch(15% 0.0323 172.1)",
-          "oklch(26% 0.0646 172.1)",
-          "oklch(38% 0.0831 172.1)",
-          "oklch(49% 0.0923 172.1)",
+          "oklch(15% 0.0249 172.1)",
+          "oklch(26% 0.0462 172.1)",
+          "oklch(38% 0.0665 172.1)",
+          "oklch(49% 0.0821 172.1)",
           "oklch(61% 0.0923 172.1)",
-          "oklch(72% 0.0831 172.1)",
-          "oklch(84% 0.0600 172.1)",
-          "oklch(95% 0.0222 172.1)"
+          "oklch(72% 0.0868 172.1)",
+          "oklch(84% 0.0665 172.1)",
+          "oklch(95% 0.0203 172.1)"
         ]
       },
       "deep-teal": {
         "displayName": "Deep Teal",
-        "canonical": "#163549",
+        "canonical": "#12362c",
         "role": "secondary",
         "tonalRamp": [
-          "oklch(15% 0.0180 239.5)",
-          "oklch(26% 0.0359 239.5)",
-          "oklch(38% 0.0462 239.5)",
-          "oklch(49% 0.0513 239.5)",
-          "oklch(61% 0.0513 239.5)",
-          "oklch(72% 0.0462 239.5)",
-          "oklch(84% 0.0334 239.5)",
-          "oklch(95% 0.0123 239.5)"
+          "oklch(15% 0.0123 172.1)",
+          "oklch(26% 0.0227 172.1)",
+          "oklch(38% 0.0327 172.1)",
+          "oklch(49% 0.0404 172.1)",
+          "oklch(61% 0.0454 172.1)",
+          "oklch(72% 0.0427 172.1)",
+          "oklch(84% 0.0327 172.1)",
+          "oklch(95% 0.0100 172.1)"
         ]
       },
       "peach": {
@@ -144,14 +189,14 @@
         "canonical": "#ffce96",
         "role": "secondary",
         "tonalRamp": [
-          "oklch(15% 0.0317 70.0)",
-          "oklch(26% 0.0634 70.0)",
-          "oklch(38% 0.0816 70.0)",
-          "oklch(49% 0.0906 70.0)",
+          "oklch(15% 0.0245 70.0)",
+          "oklch(26% 0.0453 70.0)",
+          "oklch(38% 0.0652 70.0)",
+          "oklch(49% 0.0807 70.0)",
           "oklch(61% 0.0906 70.0)",
-          "oklch(72% 0.0816 70.0)",
-          "oklch(84% 0.0589 70.0)",
-          "oklch(95% 0.0217 70.0)"
+          "oklch(72% 0.0852 70.0)",
+          "oklch(84% 0.0652 70.0)",
+          "oklch(95% 0.0199 70.0)"
         ]
       }
     },
@@ -189,8 +234,13 @@
       },
       {
         "name": "label-text",
-        "value": "0 1px 5px #081533",
+        "value": "0 1px 5px #081918",
         "purpose": "Unit text at 480px and below"
+      },
+      {
+        "name": "marker-label",
+        "value": "0 4px 16px #04161473",
+        "purpose": "Selected city label"
       }
     ],
     "motion": [
@@ -239,8 +289,8 @@
       "refersTo": "view",
       "kind": "nav",
       "description": "Switch between the timeline and country list.",
-      "html": "<div class=\"ds-demo\"><nav><button aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20v-4M12 20V4M19 20V9\"/></svg>Timeline</button><button aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h.1M3 12h.1M3 18h.1M8 6h13M8 12h13M8 18h13\"/></svg>Countries</button></nav></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo input::placeholder{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "html": "<div class=\"ds-demo\"><nav><button aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 8Q4 12 8 16M16 8Q20 12 16 16M5 5Q-1 12 5 19M19 5Q25 12 19 19\"/></svg>Timeline</button><button aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h.1M3 12h.1M3 18h.1M8 6h13M8 12h13M8 18h13\"/></svg>Countries</button></nav></div>",
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 12px; align-self: stretch;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 14px; height: 100%; border-radius: 0; position: relative; color: #b9cbc4;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true']{color: var(--amber);} .ds-demo nav [aria-pressed='true']::after{content: ''; position: absolute; inset: auto 10px 0; height: 3px; background: currentColor;} .ds-demo nav{height:72px} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Display time zone",
@@ -248,7 +298,7 @@
       "kind": "button",
       "description": "Show the clock used for local times.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-zone-toggle\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2Q4 12 12 22Q20 12 12 2\"/></svg><span>London</span><b>15:21</b><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-zone-toggle{display: flex; align-items: center;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button,.ds-demo .ds-zone-toggle{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover,.ds-demo .ds-zone-toggle:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-zone-toggle{gap: 9px; padding: 0 8px;} .ds-demo .ds-zone-toggle span{max-width: 13ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;} .ds-demo .ds-zone-toggle b{font-weight: 550; color: var(--muted);} .ds-demo input::placeholder{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-zone-toggle{display: flex; align-items: center;} .ds-demo .ds-zone-toggle{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo .ds-zone-toggle:hover{background: #ffffff0c;} .ds-demo .ds-zone-toggle{gap: 9px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px;} .ds-demo .ds-zone-toggle span{max-width: 13ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;} .ds-demo .ds-zone-toggle b{font-weight: 550; color: var(--muted);} @media(max-width:740px){.ds-demo .ds-zone-toggle{font-size:.83rem;gap:5px;padding:0;border:none}.ds-demo .ds-zone-toggle svg:first-child{display:none}} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Countdown",
@@ -256,7 +306,7 @@
       "kind": "custom",
       "description": "Keep units aligned as seconds change.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-timer\" role=\"timer\"><div><b>00</b><span>Hours</span></div><div><b>38</b><span>Minutes</span></div><div><b>27</b><span>Seconds</span></div></div></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-timer{display: flex; justify-content: center; margin: 24px auto 0; font-size: 4.65rem; line-height: 1.1;} .ds-demo .ds-timer div{display: flex; flex-direction: column; align-items: center; width: 1.79em; position: relative;} .ds-demo .ds-timer b{font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums;} .ds-demo .ds-timer div + div:before{content: ':'; position: absolute; left: 0; transform: translateX(-50%); font-size: 0.78em; font-weight: 500; color: #cbcafe; line-height: 1.23;} .ds-demo .ds-timer span{margin-top: 8px; font-size: 0.93rem; font-weight: 650; color: #f0efff;} .ds-demo input::placeholder{color: var(--muted);} .ds-demo{container-type:inline-size}.ds-demo .ds-timer{margin:0;font-size:min(4.65rem,17cqi)} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-timer{display: flex; justify-content: center; margin: 24px auto 0; font-size: min(7vw, 6rem); color: var(--amber); line-height: 1.1;} .ds-demo .ds-timer div{display: flex; flex-direction: column; align-items: center; width: 1.39em; position: relative;} .ds-demo .ds-timer b{font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums;} .ds-demo .ds-timer div + div:before{content: ':'; position: absolute; left: 0; transform: translateX(-50%); font-size: 0.78em; font-weight: 500; color: #c18e48; line-height: 1.34;} .ds-demo .ds-timer span{margin-top: 8px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.13em; font-weight: 650; color: #b5ccc4;} .ds-demo .ds-timer{margin:0;font-size:min(6rem,21cqi)} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Live status",
@@ -264,7 +314,7 @@
       "kind": "chip",
       "description": "Indicate that the timeline follows the next midnight.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-live\" disabled><span class=\"ds-live-dot\"></span>Live</button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #163549; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #235368;} .ds-demo .ds-live-dot{background: #79e5bf; border-radius: 50%; width: 8px; height: 8px;} .ds-demo input::placeholder{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #12362c; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #245244;} .ds-demo .ds-live-dot{background: #79e5bf; border-radius: 50%; width: 8px; height: 8px;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Back to live",
@@ -272,7 +322,7 @@
       "kind": "button",
       "description": "Resume following midnight after browsing.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-live\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 8Q4 12 8 16M16 8Q20 12 16 16M5 5Q-1 12 5 19M19 5Q25 12 19 19\"/></svg>Back to live</button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #163549; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #235368;} .ds-demo input::placeholder{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #12362c; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #245244;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Next midnight",
@@ -280,7 +330,7 @@
       "kind": "button",
       "description": "Advance by one stop.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-arrow\" aria-label=\"Next midnight\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-arrow{border: 1px solid #3c4a6b; border-radius: 50%; width: 42px; height: 42px; flex: none; background: #111f40;} .ds-demo .ds-arrow:hover:not(:disabled){background: #263758;} .ds-demo .ds-arrow:disabled{opacity: 0.34;} .ds-demo .ds-arrow svg{width: 21px;} .ds-demo input::placeholder{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-arrow{border: 1px solid #41635b; border-radius: 50%; width: 42px; height: 42px; flex: none; background: #102925;} .ds-demo .ds-arrow:hover:not(:disabled){background: #20443e;} .ds-demo .ds-arrow:disabled{opacity: 0.34;} .ds-demo .ds-arrow svg{width: 21px;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Selected midnight",
@@ -288,7 +338,7 @@
       "kind": "button",
       "description": "Show the chosen local time and city.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-stop\" aria-current=\"time\"><span class=\"ds-stop-inner\"><b>15:00</b><span class=\"ds-track\"><i></i></span><svg class=\"ds-flag\" viewBox=\"0 0 32 23\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M0 0H32V23H0Z\"/><path fill=\"#bc002d\" d=\"M9 11.5a7 7 0 1 0 14 0a7 7 0 1 0-14 0\"/></svg><span class=\"ds-stop-city\">Tokyo</span></span></button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-flag{display: block; object-fit: cover; width: 32px; height: 23px; border-radius: 4px; flex: none;} .ds-demo .ds-stop{position: relative; flex: 0 0 var(--stride); min-width: 0; scroll-snap-align: center; cursor: grab;} .ds-demo .ds-stop-inner{width: calc(100% - 6px); display: flex; align-items: center; flex-direction: column; padding: 14px 0 16px; border-radius: 15px; gap: 0; transition: background 0.2s, color 0.2s;} .ds-demo .ds-stop:hover .ds-stop-inner{background: #162448;} .ds-demo .ds-stop[aria-current] .ds-stop-inner{background: var(--lavender); color: #171c47;} .ds-demo .ds-stop:focus-visible{outline-offset: -3px; border-radius: 16px;} .ds-demo .ds-stop b{font-size: 1.1rem; font-weight: 750;} .ds-demo .ds-track{width: calc(100% + 6px); height: 32px; display: grid; place-items: center; position: relative; margin-bottom: 2px;} .ds-demo .ds-track:before{content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: #415174;} .ds-demo .ds-track i{position: relative; width: 7px; height: 7px; border-radius: 50%; background: #8795bc;} .ds-demo .ds-stop[aria-current] .ds-track i{background: #372e78; width: 10px; height: 10px;} .ds-demo .ds-stop[aria-current] .ds-track:before{background: #8a83bd;} .ds-demo .ds-stop:first-child .ds-track:before{left: 50%;} .ds-demo .ds-stop:last-child .ds-track:before{right: 50%;} .ds-demo .ds-stop-city{font-size: 0.87rem; font-weight: 650; max-width: 96%; margin-top: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;} .ds-demo input::placeholder{color: var(--muted);} .ds-demo{--stride:116px} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-flag{display: block; object-fit: cover; width: 32px; height: 23px; border-radius: 4px; flex: none;} .ds-demo .ds-stop{position: relative; flex: 0 0 var(--stride); min-width: 0; scroll-snap-align: center; cursor: grab;} .ds-demo .ds-stop-inner{width: calc(100% - 6px); display: flex; align-items: center; flex-direction: column; padding: 14px 0 16px; border-radius: 6px; gap: 0; transition: background 0.2s, color 0.2s;} .ds-demo .ds-stop:hover .ds-stop-inner{background: #163631;} .ds-demo .ds-stop[aria-current] .ds-stop-inner{background: var(--amber); color: #081918;} .ds-demo .ds-stop:focus-visible{outline-offset: -3px; border-radius: 16px;} .ds-demo .ds-stop b{font-size: 1.2rem; font-weight: 750;} .ds-demo .ds-track{width: calc(100% + 6px); height: 32px; display: grid; place-items: center; position: relative; margin-bottom: 2px;} .ds-demo .ds-track::before{content: ''; position: absolute; inset: 11px 0; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10%); opacity: 0.38;} .ds-demo .ds-track i{position: relative; height: 19px; width: 2px; background: currentColor;} .ds-demo .ds-stop[aria-current] .ds-track i{width: 3px; height: 24px;} .ds-demo .ds-stop[aria-current] .ds-track i::before{content: ''; position: absolute; top: 0; left: -3px; border: solid transparent; border-width: 6px 4.5px 0; border-top-color: currentColor;} .ds-demo .ds-stop-city{font-size: 0.87rem; font-weight: 650; max-width: 96%; margin-top: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;} .ds-demo{--stride:116px} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Country search",
@@ -296,7 +346,7 @@
       "kind": "input",
       "description": "Filter by country or city.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-search\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0M17 17l5 5\"/></svg><input type=\"search\" aria-label=\"Search countries and cities\" placeholder=\"Search countries or cities\"></div></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-search{display: flex; align-items: center;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-search{border: 1px solid #394969; background: #101e3f; border-radius: 13px; gap: 12px; height: 50px; padding-inline: 15px;} .ds-demo .ds-search{flex: 1; min-width: 0; color: #c7cfec;} .ds-demo .ds-search input{flex: 1; min-width: 0; height: 100%; color: white;} .ds-demo .ds-search input:focus-visible{outline: none;} .ds-demo .ds-search:focus-within{border-color: var(--lavender); outline: 1px solid var(--lavender);} .ds-demo input::placeholder{color: var(--muted);} .ds-demo .ds-search button{width: 32px; height: 40px;}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-search{display: flex; align-items: center;} .ds-demo .ds-search{border: 1px solid #3e5d55; background: #102925; border-radius: 6px; gap: 12px; height: 50px; padding-inline: 15px;} .ds-demo .ds-search{flex: 1; min-width: 0; color: #c4d8d1;} .ds-demo .ds-search input{flex: 1; min-width: 0; height: 100%; color: white;} .ds-demo .ds-search input:focus-visible{outline: none;} .ds-demo .ds-search:focus-within{border-color: var(--amber); outline: 1px solid var(--amber);} .ds-demo input::placeholder{color: var(--muted);} .ds-demo input::-webkit-search-cancel-button{display: none;} .ds-demo .ds-search button{width: 32px; height: 40px;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Country row",
@@ -304,21 +354,29 @@
       "kind": "button",
       "description": "Open the midnight for a country and zone.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-place-row\"><svg class=\"ds-flag\" viewBox=\"0 0 32 23\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M0 0H32V23H0Z\"/><path fill=\"#bc002d\" d=\"M9 11.5a7 7 0 1 0 14 0a7 7 0 1 0-14 0\"/></svg><span class=\"ds-place-desc\"><b>Japan</b><span>Tokyo</span></span><span class=\"ds-offset\">UTC+9</span><span class=\"ds-place-time\"><b>15:00</b><span>31 Dec</span></span><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-place-row{display: flex; align-items: center;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover,.ds-demo .ds-place-row:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-flag{display: block; object-fit: cover; width: 32px; height: 23px; border-radius: 4px; flex: none;} .ds-demo .ds-offset{font-size: 0.9rem; color: var(--muted);} .ds-demo .ds-place-row{gap: 15px; padding-block: 17px; border-bottom: 1px solid var(--line);} .ds-demo .ds-place-desc,.ds-demo .ds-place-time{display: flex; flex-direction: column; gap: 3px; min-width: 0;} .ds-demo .ds-place-desc span,.ds-demo .ds-place-time span{font-size: 0.85rem; color: var(--muted); line-height: 1.55;} .ds-demo input::placeholder{color: var(--muted);} .ds-demo .ds-place-row{width: 100%; text-align: left; justify-content: flex-start; scroll-margin-top: 96px;} .ds-demo .ds-place-row .ds-place-desc{flex: 1;} .ds-demo .ds-place-time{width: 90px; text-align: right;} .ds-demo .ds-place-row > svg{color: var(--muted);}  @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-place-row{display: flex; align-items: center;} .ds-demo .ds-place-row:hover{background: #ffffff0c;} .ds-demo .ds-flag{display: block; object-fit: cover; width: 32px; height: 23px; border-radius: 4px; flex: none;} .ds-demo .ds-offset{font-size: 0.9rem; color: var(--muted);} .ds-demo .ds-place-row{gap: 15px; padding-block: 17px; border-bottom: 1px solid var(--line);} .ds-demo .ds-place-desc,.ds-demo .ds-place-time{display: flex; flex-direction: column; gap: 3px; min-width: 0;} .ds-demo .ds-place-desc span,.ds-demo .ds-place-time span{font-size: 0.85rem; color: var(--muted); line-height: 1.55;} .ds-demo .ds-place-row{width: 100%; text-align: left; justify-content: flex-start; scroll-margin-top: 96px; content-visibility: auto; contain-intrinsic-size: auto 76px;} .ds-demo .ds-place-row .ds-place-desc{flex: 1;} .ds-demo .ds-place-time{width: 90px; text-align: right;} .ds-demo .ds-place-row > svg{color: var(--muted);} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+    },
+    {
+      "name": "Map controls",
+      "kind": "custom",
+      "refersTo": "map-controls",
+      "description": "Zoom and restore the overview.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-map-controls\" role=\"group\" aria-label=\"Map controls\"><button aria-label=\"Zoom in\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg></button><button aria-label=\"Zoom out\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/></svg></button><button aria-label=\"Reset map\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 1 3 7M3 4v8h8\"/></svg></button></div></div>",
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-map-controls{position: absolute; z-index: 2; top: 50%; right: max(2.4vw, 16px); transform: translateY(-50%); display: flex; flex-direction: column; background: #102c29; border: 1px solid #45655e; border-radius: 7px;} .ds-demo .ds-map-controls button{width: 42px; height: 42px; border-radius: 0;} .ds-demo .ds-map-controls button + button{border-top: 1px solid #35554e;} .ds-demo .ds-map-controls button:first-child{border-radius: 6px 6px 0 0;} .ds-demo .ds-map-controls button:last-child{border-radius: 0 0 6px 6px;} .ds-demo .ds-map-controls button:hover:not(:disabled){background: #244540;} .ds-demo .ds-map-controls button:disabled{color: #8aa59b;} .ds-demo .ds-map-controls{position:static;transform:none} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     }
   ],
   "narrative": {
-    "northStar": "Midnight around the world",
-    "overview": "The clock holds still while the world slides underneath it. A warm marker identifies the selected location. Gold dots link the other places that share its midnight.\n\nThe dark ocean flows into the time strip. Flags and aligned times connect the map to country lookup.",
+    "northStar": "World service radio dial",
+    "overview": "The clock holds still while the world slides underneath it. The amber countdown, city label and selected time show the same midnight in three places. Smaller golden dots mark neighbours that celebrate alongside the selected city.\n\nFine ticks carry the rhythm of the dial across the full strip. The map fades into the dark green page. Flags and aligned times carry the same reading order into country lookup.",
     "keyCharacteristics": [
-      "A continuous map with a fixed countdown and a moving place marker.",
-      "Tabular figures and consistent flag positions.",
-      "Lavender selection and mint live status."
+      "A continuous night map with a fixed countdown.",
+      "Condensed figures above a calibrated strip of local times.",
+      "Amber selection and mint live status."
     ],
     "rules": [
       {
         "name": "The Selection Rule",
-        "body": "Keep the selected view and midnight lavender even when the user browses away from live time.",
+        "body": "Keep the active view, map label and selected midnight amber even when the user browses away from live time.",
         "section": "colors"
       },
       {
@@ -339,6 +397,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "0e538211025e9d262f50cba459a94e9dbdf12b666ead8a07eb06fd1866a0cad7"
+    "digest": "7c2bc2f00d14ea0bcbe2afcacba343625f7930a2383777ac1687fc25b7273e40"
   }
 }

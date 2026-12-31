@@ -49,9 +49,11 @@ test('selects the city that matched in a multi-city zone', async ({ page }) => {
 
 test('changes the display zone and restores the local zone', async ({ page }) => {
   const zone = page.getByRole('button', { name: /Display time zone/ })
+  await expect(zone.getByText('15:36')).toBeVisible()
   await zone.click()
   await page.getByPlaceholder('Search time zones').fill('tokyo')
   await page.getByRole('button', { name: 'Asia/Tokyo' }).click()
+  await expect(zone.getByText('00:36')).toBeVisible()
   await expect(page.locator('.timeline-top')).toContainText('1 Jan')
   await expect(page.locator('.stop[aria-current]')).toContainText('01:00')
   await zone.click()

@@ -11,17 +11,20 @@ import {
   type WorldData,
 } from './worldMesh'
 
-// Exact screen(#0a1c42, color) equivalents so land/borders draw directly in
-// source-over before screen-blending Black Marble on top (screen is commutative).
-const OCEAN = '#0a1c42'
-const LAND_FILL = '#2f4e91'
-const COAST_STROKE = '#7896cf'
-const BORDER_STROKE = '#6884bf'
+// Canvas and WebGL share the same map palette at every zoom level.
+const OCEAN = '#0a2425'
+const LAND_FILL = '#26534e'
+const COAST_STROKE = '#78a999'
+const BORDER_STROKE = '#5f9186'
 
-const OCEAN_RGB: [number, number, number] = [10 / 255, 28 / 255, 66 / 255]
-const LAND_RGB: [number, number, number] = [47 / 255, 78 / 255, 145 / 255]
-const COAST_RGB: [number, number, number] = [120 / 255, 150 / 255, 207 / 255]
-const BORDER_RGB: [number, number, number] = [104 / 255, 132 / 255, 191 / 255]
+function rgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16)
+  return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
+}
+const OCEAN_RGB = rgb(OCEAN)
+const LAND_RGB = rgb(LAND_FILL)
+const COAST_RGB = rgb(COAST_STROKE)
+const BORDER_RGB = rgb(BORDER_STROKE)
 
 function traceRing(ctx: CanvasRenderingContext2D, pts: Int16Array, close: boolean) {
   ctx.moveTo(pts[0], pts[1])

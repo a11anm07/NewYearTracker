@@ -17,7 +17,7 @@ import {
   Globe2,
   List,
   Search,
-  ChartNoAxesColumn,
+  Radio,
   X,
 } from 'lucide-react'
 import {
@@ -37,7 +37,8 @@ import {
   type Place,
 } from './schedule'
 import { Flag, Timeline } from './Timeline'
-import '@fontsource-variable/manrope'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource/barlow-condensed/600.css'
 import './style.css'
 
 const local = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -235,7 +236,10 @@ const Readout = memo(function Readout({
     <div className="focus">
       <h1 key={event.at} className={title.length > 23 ? 'wide' : ''}>
         <Flag code={place.code} eager />
-        <span>{title}</span>
+        <span>
+          {city}
+          {title !== city && <small>, {place.country}</small>}
+        </span>
       </h1>
       <p>
         {utcLabel(event.offset)} <span className="separator">·</span>{' '}
@@ -460,7 +464,7 @@ function App() {
                 setList(false)
               }}
             >
-              <ChartNoAxesColumn size={18} />
+              <Radio size={18} />
               Timeline
             </button>
             <button aria-pressed={list} onClick={() => setList(true)}>
