@@ -3,6 +3,7 @@ import type { Point } from './geography'
 import type { Camera } from './useMapMotion'
 
 export const MAX_ZOOM = 12
+const WHEEL_SENSITIVITY = 0.5
 type XY = { x: number; y: number }
 type MapEvent = PointerEvent<HTMLDivElement>
 export type SlideHandlers = {
@@ -96,7 +97,8 @@ export function useMapNavigation(
       if (e.ctrlKey || e.metaKey) {
         e.preventDefault()
         const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
-        zoomBy(Math.exp(-clamp(pixels * (e.ctrlKey ? 0.012 : 0.004), 0.7)))
+        const zoomStep = clamp(pixels * (e.ctrlKey ? 0.012 : 0.004), 0.7)
+        zoomBy(Math.exp(-zoomStep * WHEEL_SENSITIVITY))
         return
       }
       const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY)
@@ -111,7 +113,7 @@ export function useMapNavigation(
         box.width <= 740 ? e.clientY - box.top > 164 : e.clientX - box.left > box.width * 0.44
       if (!overMap) return
       e.preventDefault()
-      pan(-e.deltaX, -e.deltaY)
+      pan(-e.deltaX * WHEEL_SENSITIVITY, -e.deltaY * WHEEL_SENSITIVITY)
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
