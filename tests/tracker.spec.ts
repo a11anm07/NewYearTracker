@@ -49,6 +49,53 @@ test('selects the city that matched in a multi-city zone', async ({ page }) => {
   await expect(page.locator('.stop[aria-current]')).toContainText('Detroit')
 })
 
+test('country search bar stays above scrolled rows with a blurred top backdrop', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  const bar = page.locator('.filters-bar')
+  await expect(bar).not.toHaveClass(/\bstuck\b/)
+
+  await page.evaluate(() => window.scrollTo(0, 420))
+  await expect(bar).toHaveClass(/\bstuck\b/)
+
+  const state = await page.evaluate(() => {
+    const barEl = document.querySelector('.filters-bar')!
+    const searchEl = document.querySelector('.search')!
+    const orderEl = document.querySelector('.order')!
+    const searchRect = searchEl.getBoundingClientRect()
+    const orderRect = orderEl.getBoundingClientRect()
+    const searchHit = document.elementFromPoint(
+      searchRect.left + searchRect.width / 2,
+      searchRect.top + searchRect.height / 2,
+    )
+    const orderHit = document.elementFromPoint(
+      orderRect.left + orderRect.width / 2,
+      orderRect.top + orderRect.height / 2,
+    )
+    const style = getComputedStyle(barEl)
+    return {
+      barTop: barEl.getBoundingClientRect().top,
+      barWidth: barEl.getBoundingClientRect().width,
+      innerWidth: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      backdropFilter: style.backdropFilter,
+      searchOnTop: Boolean(searchHit?.closest('.search')),
+      orderOnTop: Boolean(orderHit?.closest('.order')),
+    }
+  })
+
+  expect(state.barTop).toBeCloseTo(0, 0)
+  expect(state.barWidth).toBeCloseTo(state.innerWidth, 0)
+  expect(state.scrollWidth).toBeLessThanOrEqual(state.innerWidth)
+  expect(state.backdropFilter).toContain('blur(')
+  expect(state.searchOnTop).toBe(true)
+  expect(state.orderOnTop).toBe(true)
+
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(bar).not.toHaveClass(/\bstuck\b/)
+})
+
 test('changes the display zone and restores the local zone', async ({ page }) => {
   const zone = page.getByRole('button', { name: /Display time zone/ })
   await expect(zone.getByText('15:36')).toBeVisible()

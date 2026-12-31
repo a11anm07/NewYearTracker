@@ -303,61 +303,80 @@ const Countries = memo(function Countries({
 }) {
   const [q, setQ] = useState('')
   const [byTime, setByTime] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  const sentinel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = sentinel.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top <= 0),
+      { threshold: 0 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
   const results = useMemo(() => {
     const rows = events.flatMap((e) => e.places).filter((p) => matches(p, q))
     return byTime ? rows : rows.sort(byCountry)
   }, [events, q, byTime])
   return (
-    <section className="countries narrow">
-      <h1>Countries</h1>
-      <p>
-        New Year {year} in {cityName(zone)} time
-      </p>
-      <div className="filters">
-        <div className="search">
-          <Search size={20} />
-          <input
-            aria-label="Search countries and cities"
-            type="search"
-            placeholder="Search countries or cities"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          {q && (
-            <button aria-label="Clear search" onClick={() => setQ('')}>
-              <X size={18} />
-            </button>
-          )}
-        </div>
-        <label className="order">
-          {byTime ? <Clock3 size={18} /> : <ArrowDownAZ size={18} />}
-          <select
-            aria-label="Sort countries"
-            value={byTime ? 'time' : 'name'}
-            onChange={(e) => setByTime(e.target.value === 'time')}
-          >
-            <option value="name">A–Z</option>
-            <option value="time">Time</option>
-          </select>
-          <ChevronDown size={15} />
-        </label>
+    <section className="countries">
+      <div className="narrow">
+        <h1>Countries</h1>
+        <p>
+          New Year {year} in {cityName(zone)} time
+        </p>
       </div>
-      {!results.length && (
-        <div className="empty">
-          <h2>No matches</h2>
-          <p>Try a different country or city.</p>
-          <button onClick={() => setQ('')}>Clear search</button>
+      <div className="filters-sentinel" ref={sentinel} aria-hidden="true" />
+      <div className={stuck ? 'filters-bar stuck' : 'filters-bar'}>
+        <div className="filters narrow">
+          <div className="search">
+            <Search size={20} />
+            <input
+              aria-label="Search countries and cities"
+              type="search"
+              placeholder="Search countries or cities"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+            {q && (
+              <button aria-label="Clear search" onClick={() => setQ('')}>
+                <X size={18} />
+              </button>
+            )}
+          </div>
+          <label className="order">
+            {byTime ? <Clock3 size={18} /> : <ArrowDownAZ size={18} />}
+            <select
+              aria-label="Sort countries"
+              value={byTime ? 'time' : 'name'}
+              onChange={(e) => setByTime(e.target.value === 'time')}
+            >
+              <option value="name">A–Z</option>
+              <option value="time">Time</option>
+            </select>
+            <ChevronDown size={15} />
+          </label>
         </div>
-      )}
-      {results.map((p) => (
-        <PlaceRow
-          key={p.code + p.at}
-          place={p}
-          clock={clock}
-          done={p.at <= passedAt}
-          open={() => open(p, matchingCity(p, q))}
-        />
-      ))}
+      </div>
+      <div className="narrow">
+        {!results.length && (
+          <div className="empty">
+            <h2>No matches</h2>
+            <p>Try a different country or city.</p>
+            <button onClick={() => setQ('')}>Clear search</button>
+          </div>
+        )}
+        {results.map((p) => (
+          <PlaceRow
+            key={p.code + p.at}
+            place={p}
+            clock={clock}
+            done={p.at <= passedAt}
+            open={() => open(p, matchingCity(p, q))}
+          />
+        ))}
+      </div>
     </section>
   )
 })
