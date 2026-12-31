@@ -2,6 +2,8 @@
 
 Follow New Year around the world in a responsive TypeScript and React app. The tracker opens on the next midnight, using the device clock and time zone. All assets and schedule data are served locally.
 
+Live site: https://newyeartracker.max-allanfitzgerald.co.uk/
+
 ## Use the tracker
 
 - **World map** moves with your finger or mouse. Drag right to follow later midnights westward or left to revisit earlier ones. The gold label identifies the selected place. Smaller gold dots mark other reference locations sharing that midnight. Nearby labels provide context.
