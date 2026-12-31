@@ -309,20 +309,12 @@
       "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-timer{display: flex; justify-content: center; margin: 24px auto 0; font-size: min(7vw, 6rem); color: var(--amber); line-height: 1.1;} .ds-demo .ds-timer div{display: flex; flex-direction: column; align-items: center; width: 1.39em; position: relative;} .ds-demo .ds-timer b{font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums;} .ds-demo .ds-timer div + div:before{content: ':'; position: absolute; left: 0; transform: translateX(-50%); font-size: 0.78em; font-weight: 500; color: #c18e48; line-height: 1.34;} .ds-demo .ds-timer span{margin-top: 8px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.13em; font-weight: 650; color: #b5ccc4;} .ds-demo .ds-timer{margin:0;font-size:min(6rem,21cqi)} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
-      "name": "Live status",
-      "refersTo": "live",
-      "kind": "chip",
-      "description": "Indicate that the timeline follows the next midnight.",
-      "html": "<div class=\"ds-demo\"><button class=\"ds-live\" disabled><span class=\"ds-live-dot\"></span>Live</button></div>",
-      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #12362c; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #245244;} .ds-demo .ds-live-dot{background: #79e5bf; border-radius: 50%; width: 8px; height: 8px;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
-    },
-    {
       "name": "Back to live",
       "refersTo": "live",
       "kind": "button",
       "description": "Resume following midnight after browsing.",
       "html": "<div class=\"ds-demo\"><button class=\"ds-live\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 8Q4 12 8 16M16 8Q20 12 16 16M5 5Q-1 12 5 19M19 5Q25 12 19 19\"/></svg>Back to live</button></div>",
-      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #12362c; border-radius: 20px;} .ds-demo .ds-live:not(:disabled):hover{background: #245244;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{ font-family: 'Space Grotesk Variable', sans-serif; color-scheme: dark; --ink: #081918; --line: #29413d; --muted: #a7bfb7; --amber: #ffbb55; --panel: #142f2b; background: var(--ink); color: #f8f5e9; font-weight: 550; font-variant-numeric: tabular-nums; scrollbar-color: #466860 var(--ink); caret-color: var(--amber); padding:14px;display:flex;align-items:center;justify-content:center;container-type:inline-size} .ds-demo :is(button,input,span,div,nav,svg){box-sizing:border-box} .ds-demo button{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo .ds-live{color: #8ee4c9; font-size: 0.87rem; font-weight: 750; height: 35px; padding: 0 12px; background: #12362c; border-radius: 20px;} .ds-demo .ds-live:hover{background: #245244;} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Next midnight",
@@ -371,7 +363,7 @@
     "keyCharacteristics": [
       "A continuous night map with a fixed countdown.",
       "Condensed figures above a calibrated strip of local times.",
-      "Amber selection and mint live status."
+      "Amber selection and mint return control."
     ],
     "rules": [
       {
@@ -397,6 +389,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "7c2bc2f00d14ea0bcbe2afcacba343625f7930a2383777ac1687fc25b7273e40"
+    "digest": "343310d9653a3124c41c3a8d98b88efc46383c2d05061b7e5ed26e0359c1da00"
   }
 }

@@ -8,11 +8,13 @@ test.beforeEach(async ({ page }) => {
 test('follows the next arrival, browses in either direction and returns live', async ({ page }) => {
   const title = page.getByRole('heading', { level: 1 })
   await expect(title).toContainText('Perth')
+  await expect(page.locator('.timeline-top button')).toHaveCount(0)
   await expect(page.getByRole('timer')).toHaveAccessibleName('00:23:48')
   await page.getByRole('button', { name: 'Next midnight' }).click()
   await expect(title).toContainText('Bangkok')
   await page.getByRole('button', { name: 'Previous midnight' }).click()
   await expect(title).toContainText('Perth')
+  await expect(page.locator('.timeline-top button')).toHaveCount(0)
   await page.getByRole('button', { name: 'Previous midnight' }).click()
   await expect(title).toContainText('Eucla')
   await page.getByRole('button', { name: 'Back to live' }).click()

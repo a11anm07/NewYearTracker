@@ -215,21 +215,11 @@ export const Timeline = memo(function Timeline({
             <span className="separator">·</span>
             {cityName(zone)} time
           </div>
-          <button
-            className="live"
-            disabled={index === live && !highlight}
-            onClick={() => select(live)}
-          >
-            {index === live && !highlight ? (
-              <>
-                <span className="live-dot" /> Live
-              </>
-            ) : (
-              <>
-                <Radio size={16} /> Back to live
-              </>
-            )}
-          </button>
+          {index !== live && (
+            <button className="live" onClick={() => select(live)}>
+              <Radio size={16} /> Back to live
+            </button>
+          )}
         </div>
         <div className="slider">
           <button

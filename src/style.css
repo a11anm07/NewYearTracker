@@ -298,14 +298,8 @@ h2 {
   background: #12362c;
   border-radius: 20px;
 }
-.live:not(:disabled):hover {
+.live:hover {
   background: #245244;
-}
-.live-dot {
-  background: #79e5bf;
-  border-radius: 50%;
-  width: 8px;
-  height: 8px;
 }
 .slider {
   gap: 18px;

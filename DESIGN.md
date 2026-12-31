@@ -127,7 +127,7 @@ Fine ticks carry the rhythm of the dial across the full strip. The map fades int
 
 - A continuous night map with a fixed countdown.
 - Condensed figures above a calibrated strip of local times.
-- Amber selection and mint live status.
+- Amber selection and mint return control.
 
 ## Colors
 
@@ -183,7 +183,7 @@ The scene fades into the header and page. Rows sit directly on ink with fine div
 
 ## Shapes
 
-A 3px underline marks the active view. Search, sort, zone picker and the selected stop share a 6px radius. Leave a 6px gap between neighbouring stop fills. Keep the arrows circular and the live status pill-shaped. Fine 1px borders divide rows and map controls.
+A 3px underline marks the active view. Search, sort, zone picker and the selected stop share a 6px radius. Leave a 6px gap between neighbouring stop fills. Keep the arrows circular and the Back to live button pill-shaped. Fine 1px borders divide rows and map controls.
 
 ## Components
 
@@ -193,7 +193,7 @@ A 3px underline marks the active view. Search, sort, zone picker and the selecte
 
 **World map.** Drag right for later midnights in the overview. Keep gold markers at their geographic coordinates, even where neighbouring time zones overlap in longitude. Give the active label priority and hide nearby labels when they would overlap. Stack zoom and reset controls along the right edge. On the focused map, use plus and minus to zoom and 0 or Escape to reset. Zooming in allows free panning.
 
-**Timeline.** Stack local time, tick, flag and city. Increase the selected tick from 19px to 24px and add a triangular pointer. Dim elapsed stops, give hovered stops a dark green fill and centre the chosen time on release. Disable end arrows at 34% opacity. The live control stays legible when disabled and brightens on hover when available. Back to live resumes automatic tracking.
+**Timeline.** Stack local time, tick, flag and city. Increase the selected tick from 19px to 24px and add a triangular pointer. Dim elapsed stops, give hovered stops a dark green fill and centre the chosen time on release. Disable end arrows at 34% opacity. Show Back to live only when another midnight is selected. It brightens on hover and resumes automatic tracking.
 
 **Country lookup.** Keep the search and sort controls together in a sticky row. Both gain an amber border and 1px outline on focus within. Show a clear action for a populated search and an empty result. Country rows use a leading flag, wrapping city text and right-aligned time over date. A hover wash identifies clickable rows. Selecting a row opens its midnight on the map.
 
