@@ -4,6 +4,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -303,6 +304,96 @@ function PlaceRow({
   )
 }
 
+function CountrySort({ byTime, setByTime }: { byTime: boolean; setByTime: (value: boolean) => void }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    root.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus()
+    function dismiss(event: Event) {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [open])
+
+  function close() {
+    setOpen(false)
+    trigger.current?.focus()
+  }
+
+  return (
+    <div className="order" ref={root}>
+      <button
+        className="order-toggle"
+        ref={trigger}
+        aria-label={byTime ? 'Sort countries, Time' : 'Sort countries, A–Z'}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        tabIndex={open ? -1 : 0}
+        onClick={() => (open ? close() : setOpen(true))}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            setOpen(true)
+          }
+        }}
+      >
+        {byTime ? <Clock3 size={18} /> : <ArrowDownAZ size={18} />}
+        <span>{byTime ? 'Time' : 'A–Z'}</span>
+        <ChevronDown size={15} />
+      </button>
+      {open && (
+        <div
+          id={id}
+          className="popover options order-menu"
+          role="menu"
+          aria-label="Sort countries"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.preventDefault()
+              close()
+            }
+            if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
+              event.preventDefault()
+              const [first, last] = event.currentTarget.querySelectorAll('button')
+              const next =
+                event.key === 'Home' || (event.key !== 'End' && event.target === last)
+                  ? first
+                  : last
+              next.focus()
+            }
+          }}
+        >
+          {[false, true].map((time) => (
+            <button
+              key={time ? 'time' : 'name'}
+              role="menuitemradio"
+              aria-checked={byTime === time}
+              tabIndex={-1}
+              onClick={() => {
+                setByTime(time)
+                close()
+              }}
+            >
+              <span>{time ? 'Time' : 'A–Z'}</span>
+              {byTime === time && <Check size={16} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 const Countries = memo(function Countries({
   events,
   clock,
@@ -364,18 +455,7 @@ const Countries = memo(function Countries({
               </button>
             )}
           </div>
-          <label className="order">
-            {byTime ? <Clock3 size={18} /> : <ArrowDownAZ size={18} />}
-            <select
-              aria-label="Sort countries"
-              value={byTime ? 'time' : 'name'}
-              onChange={(e) => setByTime(e.target.value === 'time')}
-            >
-              <option value="name">A–Z</option>
-              <option value="time">Time</option>
-            </select>
-            <ChevronDown size={15} />
-          </label>
+          <CountrySort byTime={byTime} setByTime={setByTime} />
         </div>
       </div>
       <div className="narrow">

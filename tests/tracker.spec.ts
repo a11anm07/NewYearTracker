@@ -464,22 +464,40 @@ test('country stars toggle independently of opening a regional midnight', async 
   await expect(page.locator('.place-row')).toContainText('Auckland')
 })
 
-test('country sort dropdown focus outline follows its rounded wrapper', async ({ page }) => {
+test('country sort dropdown has rounded options and supports pointer and keyboard selection', async ({
+  page,
+}) => {
   await page.getByRole('button', { name: 'Countries', exact: true }).click()
-  const sort = page.getByRole('combobox', { name: 'Sort countries' })
+  const sort = page.getByRole('button', { name: /^Sort countries/ })
   await sort.focus()
-  const styles = await page.evaluate(() => {
-    const order = getComputedStyle(document.querySelector('.order')!)
-    const select = getComputedStyle(document.querySelector('.order select')!)
-    return {
-      orderBorderRadius: order.borderRadius,
-      orderOutlineStyle: order.outlineStyle,
-      orderBorderColor: order.borderColor,
-      selectOutlineStyle: select.outlineStyle,
-    }
-  })
-  expect(styles.selectOutlineStyle).toBe('none')
-  expect(styles.orderBorderRadius).toBe('6px')
-  expect(styles.orderOutlineStyle).toBe('solid')
-  expect(styles.orderBorderColor).toBe('rgb(255, 187, 85)')
+  const wrapper = page.locator('.order')
+  await expect(sort).toHaveCSS('outline-style', 'none')
+  await expect(wrapper).toHaveCSS('border-radius', '6px')
+  await expect(wrapper).toHaveCSS('outline-style', 'solid')
+  await expect(wrapper).toHaveCSS('border-top-color', 'rgb(255, 187, 85)')
+
+  const menu = page.getByRole('menu', { name: 'Sort countries' })
+  const alphabetical = menu.getByRole('menuitemradio', { name: 'A–Z' })
+  const chronological = menu.getByRole('menuitemradio', { name: 'Time' })
+  const firstCountry = page.locator('.country-entry strong').first()
+  await expect(firstCountry).toHaveText('Afghanistan')
+  await sort.click()
+  await expect(menu).toHaveCSS('border-radius', '10px')
+  await expect(alphabetical).toHaveCSS('border-radius', '6px')
+  await expect(chronological).toHaveCSS('border-radius', '6px')
+  await chronological.click()
+  await expect(menu).toBeHidden()
+  await expect(firstCountry).toHaveText('Kiribati')
+
+  await sort.press('Enter')
+  await expect(chronological).toBeFocused()
+  await chronological.press('ArrowUp')
+  await expect(alphabetical).toBeFocused()
+  await alphabetical.press('Enter')
+  await expect(firstCountry).toHaveText('Afghanistan')
+  await expect(sort).toBeFocused()
+  await sort.press('ArrowDown')
+  await alphabetical.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(sort).toBeFocused()
 })
