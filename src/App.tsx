@@ -141,7 +141,7 @@ function Countdown({ ms }: { ms: number }) {
     </div>
   )
 }
-function Scene({
+function Readout({
   event,
   now,
   year,
@@ -165,22 +165,20 @@ function Scene({
       ? city
       : city + ', ' + place.country
   return (
-    <div className="scene">
-      <div className="focus">
-        <h1 key={event.at} className={title.length > 23 ? 'wide' : ''}>
-          <Flag code={place.code} />
-          <span>{title}</span>
-        </h1>
-        <p>
-          {utcLabel(event.offset)} <span className="separator">·</span>{' '}
-          {ms > 0 ? 'New Year ' + year : year + ' arrived'} at {clock.time(event.at)}
-        </p>
-        {ms > 0 ? (
-          <Countdown ms={ms} />
-        ) : (
-          <div className="arrived">{ms > -minute ? 'Happy New Year!' : 'Already in ' + year}</div>
-        )}
-      </div>
+    <div className="focus">
+      <h1 key={event.at} className={title.length > 23 ? 'wide' : ''}>
+        <Flag code={place.code} />
+        <span>{title}</span>
+      </h1>
+      <p>
+        {utcLabel(event.offset)} <span className="separator">·</span>{' '}
+        {ms > 0 ? 'New Year ' + year : year + ' arrived'} at {clock.time(event.at)}
+      </p>
+      {ms > 0 ? (
+        <Countdown ms={ms} />
+      ) : (
+        <div className="arrived">{ms > -minute ? 'Happy New Year!' : 'Already in ' + year}</div>
+      )}
     </div>
   )
 }
@@ -362,25 +360,26 @@ function App() {
           <Countries events={events} clock={clock} open={jump} now={now} zone={zone} year={year} />
         ) : (
           <>
-            <Scene
-              event={event}
-              year={year}
-              clock={clock}
-              now={now}
-              highlight={selection?.at === event.at ? selection.place : undefined}
-              highlightCity={selection?.at === event.at ? selection.city : undefined}
-            />
             <Timeline
               events={events}
               index={index}
               live={events.indexOf(live)}
-              override={selection?.at === event.at && !!selection.place}
+              key={year}
               currentCity={selection?.at === event.at ? selection.city : undefined}
-              currentCode={selection?.at === event.at ? selection.place?.code : undefined}
+              highlight={selection?.at === event.at ? selection.place : undefined}
               select={choose}
               clock={clock}
               zone={zone}
-            />
+            >
+              <Readout
+                event={event}
+                year={year}
+                clock={clock}
+                now={now}
+                highlight={selection?.at === event.at ? selection.place : undefined}
+                highlightCity={selection?.at === event.at ? selection.city : undefined}
+              />
+            </Timeline>
             <section className="together wrap">
               <div className="section-title">
                 <h2>

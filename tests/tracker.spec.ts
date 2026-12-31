@@ -91,3 +91,204 @@ test('drag or touch-swipe changes the selected midnight', async ({ page }, testI
   await expect(page.getByRole('heading', { level: 1 })).not.toContainText('Perth')
   await expect(page.getByRole('button', { name: 'Back to live' })).toBeVisible()
 })
+
+test('the landscape moves between stops, tracks the hand, then snaps to the rail', async ({
+  page,
+}, info) => {
+  const map = page.getByRole('slider', { name: /World map/ })
+  const box = (await map.boundingBox())!
+  const x = box.x + box.width * 0.4,
+    y = box.y + box.height * 0.72
+  const strip = page.locator('.rail')
+  const selected = page.locator('.stop[aria-current]')
+  const stride = (await selected.boundingBox())!.width
+  const left = () => page.locator('.globe').evaluate((el) => el.getBoundingClientRect().x)
+  const before = await left()
+  const timerY = (await page.getByRole('timer').boundingBox())!.y
+  const touch = info.project.name === 'phone' ? await page.context().newCDPSession(page) : null
+  if (touch)
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  else {
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+  }
+  async function move(dx: number) {
+    if (touch)
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: x + dx, y }],
+      })
+    else await page.mouse.move(x + dx, y, { steps: 4 })
+  }
+  await move(stride * 0.36)
+  await expect.poll(left).toBeGreaterThan(before + 3)
+  await expect(selected).toContainText('Perth')
+  await move(stride * 1.2)
+  await expect(selected).toContainText('Bangkok')
+  await expect(map).toHaveAttribute('aria-valuetext', /Bangkok/)
+  await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+  expect((await page.getByRole('timer').boundingBox())!.y).toBeCloseTo(timerY, 0)
+  if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  else await page.mouse.up()
+  await expect
+    .poll(async () => Math.abs((await strip.evaluate((el) => el.scrollLeft)) / stride - 11))
+    .toBeLessThan(0.02)
+  await page.getByRole('button', { name: 'Back to live' }).click()
+  await expect.poll(left).toBeCloseTo(before, 0)
+  await expect(page.locator('.map-marker')).toHaveText('Perth')
+})
+
+test('horizontal trackpad movement accumulates and the map supports keyboard navigation', async ({
+  page,
+}) => {
+  const map = page.getByRole('slider')
+  await map.hover()
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(15, 0)
+  await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+  await map.focus()
+  await map.press('Home')
+  await expect(page.locator('.map-marker')).toHaveText('Kiritimati')
+  await map.press('ArrowRight')
+  await expect(page.locator('.map-marker')).toHaveText('Chatham Islands')
+  await map.press('End')
+  await expect(page.locator('.map-marker')).toHaveText('Baker and Howland Islands')
+  await map.press('ArrowRight')
+  await expect(page.getByRole('button', { name: 'Next midnight' })).toBeDisabled()
+})
+
+test('search target lands on the map and keyboard navigation stays in sync', async ({ page }) => {
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  await page.getByRole('searchbox').fill('Detroit')
+  await page.locator('.place-row').click()
+  await expect(page.locator('.map-marker')).toHaveText('Detroit')
+  await page.getByRole('slider').press('ArrowRight')
+  await expect(page.locator('.map-marker')).toHaveText('Chicago')
+})
+
+test('a narrow startup viewport recovers to the selected location on resize', async ({ page }) => {
+  const size = page.viewportSize()!
+  await page.setViewportSize({ width: 1, height: 500 })
+  await page.reload()
+  await page.locator('.map-marker').waitFor({ state: 'attached' })
+  await page.setViewportSize(size)
+  await expect
+    .poll(async () => {
+      const pin = await page.locator('.map-marker').boundingBox()
+      return pin ? (pin.x + pin.width / 2) / size.width : 0
+    })
+    .toBeCloseTo(size.width > 740 ? 0.71 : 0.5, 1)
+  await expect(page.locator('.map-marker')).toHaveText('Perth')
+})
+
+test('zoom reveals cities and pan preserves midnight until reset', async ({ page }) => {
+  const plus = page.getByRole('button', { name: 'Zoom in' })
+  const minus = page.getByRole('button', { name: 'Zoom out' })
+  const reset = page.getByRole('button', { name: 'Reset map' })
+  const atlas = page.locator('.atlas')
+  await expect(minus).toBeDisabled()
+  await plus.click()
+  await expect(atlas).toHaveAttribute('data-zoom', '2.00')
+  await expect(page.locator('.detail-city').first()).toBeVisible()
+  await plus.click()
+  await expect(atlas).toHaveAttribute('data-zoom', '4.00')
+  await expect(page.locator('.detail-city').filter({ hasText: 'Kalgoorlie' })).toBeVisible()
+  const marker = page.locator('.map-marker')
+  const box = (await atlas.boundingBox())!
+  const x = box.x + box.width * 0.6,
+    y = box.y + box.height * 0.53
+  await expect
+    .poll(async () => Math.abs((await marker.boundingBox())!.y - (box.y + box.height * 0.54 - 6.5)))
+    .toBeLessThan(1)
+  const old = (await marker.boundingBox())!
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 78, y - 52, { steps: 8 })
+  await page.mouse.up()
+  await expect.poll(async () => (await marker.boundingBox())!.x).toBeGreaterThan(old.x + 65)
+  await expect.poll(async () => (await marker.boundingBox())!.y).toBeLessThan(old.y - 40)
+  await expect(page.locator('.stop[aria-current]')).toContainText('Perth')
+  await minus.click()
+  await expect(atlas).toHaveAttribute('data-zoom', '2.00')
+  await reset.click()
+  await expect(plus).toBeEnabled()
+  await expect(minus).toBeDisabled()
+  await expect(page.locator('.detail-city')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Next midnight' }).click()
+  await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+})
+
+test('wheel and keyboard zoom respect limits and return to overview on a new stop', async ({
+  page,
+}) => {
+  const map = page.getByRole('slider')
+  const box = (await page.locator('.atlas').boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.5)
+  await page.mouse.wheel(0, -160)
+  await expect(page.locator('.detail-city').first()).toBeVisible()
+  await map.press('0')
+  await expect(page.locator('.atlas')).toHaveAttribute('data-zoom', '1.00')
+  for (let i = 0; i < 5; i++) await map.press('=')
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled()
+  await map.press('-')
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeEnabled()
+  await map.press('ArrowRight')
+  await expect(page.locator('.atlas')).toHaveAttribute('data-zoom', '1.00')
+  await expect(page.locator('.stop[aria-current]')).toContainText('Bangkok')
+})
+
+test('pinch zoom keeps the selected city', async ({ page }, info) => {
+  if (info.project.name === 'desktop') {
+    const box = (await page.locator('.atlas').boundingBox())!
+    await page.mouse.move(box.x + box.width * 0.72, box.y + box.height * 0.5)
+    await page.keyboard.down('Control')
+    await page.mouse.wheel(0, -65)
+    await page.keyboard.up('Control')
+    await expect(page.locator('.detail-city').first()).toBeVisible()
+    await expect(page.locator('.stop[aria-current]')).toContainText('Perth')
+    return
+  }
+  const cdp = await page.context().newCDPSession(page)
+  const box = (await page.locator('.atlas').boundingBox())!
+  const y = box.y + box.height / 2
+  const dispatch = (type: 'touchStart' | 'touchMove' | 'touchEnd', xs: number[]) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: xs.map((x, id) => ({ x, y, id })) })
+  await dispatch('touchStart', [150, 220])
+  for (let n = 1; n <= 5; n++) await dispatch('touchMove', [150 - 14 * n, 220 + 14 * n])
+  await dispatch('touchEnd', [])
+  await expect(page.locator('.detail-city').first()).toBeVisible()
+  await expect(page.locator('.atlas')).toHaveAttribute('data-zoom', '3.00')
+  await dispatch('touchStart', [160])
+  for (let n = 1; n <= 6; n++) await dispatch('touchMove', [160 + 12 * n])
+  await dispatch('touchEnd', [])
+  await expect
+    .poll(async () => (await page.locator('.map-marker').boundingBox())!.x)
+    .toBeGreaterThan(240)
+  await expect(page.locator('.stop[aria-current]')).toContainText('Perth')
+})
+
+test('camera eases into zoom and honours reduced motion', async ({ page }) => {
+  const globe = page.locator('.globe')
+  const sample = () =>
+    globe.evaluate(async (el) => {
+      const initial = el.getBoundingClientRect().width
+      const button = document.querySelector<HTMLButtonElement>('button[aria-label="Zoom in"]')!
+      button.click()
+      const frames: number[] = []
+      for (let i = 0; i < 40; i++) {
+        await new Promise(requestAnimationFrame)
+        const ratio = el.getBoundingClientRect().width / initial
+        if (ratio > 1.0001) frames.push(ratio)
+        if (ratio >= 1.995) break
+      }
+      return frames
+    })
+  const frames = await sample()
+  expect(frames.length).toBeGreaterThan(2)
+  expect(frames[0]).toBeLessThan(1.8)
+  expect(frames.at(-1)).toBeCloseTo(2, 2)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('button', { name: 'Reset map' }).click()
+  const instant = await sample()
+  expect(instant).toHaveLength(1)
+  expect(instant[0]).toBeCloseTo(2, 2)
+})

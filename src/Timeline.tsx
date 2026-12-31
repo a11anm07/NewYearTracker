@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, type PointerEvent } from 'react'
+import { WorldMap, type MapHandle } from './WorldMap'
+import { useLayoutEffect, useRef, type ReactNode, type PointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, Radio } from 'lucide-react'
-import { cityName, featured, type Midnight, type calendar } from './schedule'
+import { cityName, featured, type Midnight, type Place, type calendar } from './schedule'
 
 const flags = import.meta.glob<string>('../node_modules/flag-icons/flags/4x3/*.svg', {
   query: '?url&no-inline',
@@ -25,9 +26,9 @@ type Props = {
   select: (index: number) => void
   clock: ReturnType<typeof calendar>
   zone: string
-  override: boolean
   currentCity?: string
-  currentCode?: string
+  highlight?: Place
+  children: ReactNode
 }
 
 export function Timeline({
@@ -37,19 +38,34 @@ export function Timeline({
   select,
   clock,
   zone,
-  override,
   currentCity,
-  currentCode,
+  highlight,
+  children,
 }: Props) {
+  const map = useRef<MapHandle>(null)
   const rail = useRef<HTMLDivElement>(null)
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
+  const wheelTimer = useRef(0)
+  const position = useRef(index)
+  function setPosition(value: number) {
+    position.current = value
+    map.current?.slideTo(value)
+  }
+  const drag = useRef<{
+    x: number
+    left: number
+    direction: number
+    moved: boolean
+    id: number
+  } | null>(null)
   const requested = useRef<number | null>(null)
   const selected = useRef(index)
   const stride = () => rail.current!.children[0].getBoundingClientRect().width
-  const nearest = () =>
-    Math.max(0, Math.min(events.length - 1, Math.round(rail.current!.scrollLeft / stride())))
+  const progress = () =>
+    Math.max(0, Math.min(events.length - 1, rail.current!.scrollLeft / stride()))
+  const nearest = () => Math.round(progress())
   function centre(i: number, smooth: boolean) {
     requested.current = i
+    if (!smooth) setPosition(i)
     rail.current!.scrollTo({
       left: stride() * i,
       behavior:
@@ -65,11 +81,13 @@ export function Timeline({
   useLayoutEffect(() => {
     if (index !== selected.current) {
       selected.current = index
-      centre(index, true)
+      centre(index, Math.abs(index - position.current) <= 4)
     }
   }, [index])
   function onScroll() {
-    const i = nearest()
+    const value = progress()
+    const i = Math.round(value)
+    setPosition(Math.abs(value - i) < 0.01 ? i : value)
     if (requested.current !== null) {
       if (Math.abs(rail.current!.scrollLeft - requested.current * stride()) < 1)
         requested.current = null
@@ -80,143 +98,194 @@ export function Timeline({
       select(i)
     }
   }
-  function pointerDown(e: PointerEvent<HTMLDivElement>) {
+  // Preserve trackpad deltas smaller than one snap interval. Vertical wheel
+  // input continues to scroll the page.
+  useLayoutEffect(() => () => clearTimeout(wheelTimer.current), [])
+  function wheel(delta: number) {
     requested.current = null
-    if (e.pointerType === 'mouse' && e.button === 0) {
-      drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false }
+    const strip = rail.current!
+    strip.classList.add('dragging')
+    strip.scrollLeft += delta
+    clearTimeout(wheelTimer.current)
+    wheelTimer.current = window.setTimeout(() => {
+      if (!drag.current?.moved) settle()
+    }, 110)
+  }
+  function settle() {
+    const i = nearest()
+    rail.current!.classList.remove('dragging')
+    selected.current = i
+    select(i)
+    centre(i, true)
+  }
+  // The map follows the hand westwards. The strip scrolls normally, so its
+  // time labels move the other way. Both gestures drive the same scrollLeft.
+  function pointerDown(e: PointerEvent<HTMLDivElement>, direction: number) {
+    if (!e.isPrimary || e.button !== 0) return
+    requested.current = null
+    if (direction < 0 && e.pointerType !== 'mouse') return // native touch scrolling on strip
+    drag.current = {
+      x: e.clientX,
+      left: rail.current!.scrollLeft,
+      direction,
+      moved: false,
+      id: e.pointerId,
     }
   }
   function pointerMove(e: PointerEvent<HTMLDivElement>) {
     const d = drag.current
-    if (!d || !e.buttons) return
-    const dx = d.x - e.clientX
-    if (!d.moved && Math.abs(dx) < 5) return
+    if (!d || e.pointerId !== d.id || !e.buttons) return
+    const dx = e.clientX - d.x
+    if (!d.moved && Math.abs(dx) < 4) return
     if (!d.moved) {
       e.currentTarget.setPointerCapture(e.pointerId)
-      e.currentTarget.classList.add('dragging')
+      rail.current!.classList.add('dragging')
       d.moved = true
     }
-    e.currentTarget.scrollLeft = d.left + dx
+    rail.current!.scrollLeft = d.left + dx * d.direction
   }
   function pointerUp() {
-    if (drag.current?.moved) {
-      const i = nearest()
-      rail.current!.classList.remove('dragging')
-      select(i)
-      centre(i, true)
-    }
+    if (drag.current?.moved) settle()
     drag.current = null
   }
+  function keyTarget(key: string) {
+    return (
+      {
+        ArrowLeft: index - 1,
+        ArrowRight: index + 1,
+        ArrowUp: index + 1,
+        ArrowDown: index - 1,
+        Home: 0,
+        End: events.length - 1,
+      } as Record<string, number>
+    )[key]
+  }
   return (
-    <section className="timeline wrap" aria-label="Midnight timeline">
-      <div className="timeline-top">
-        <div>
-          <strong>{clock.date(events[index].at)}</strong>
-          <span className="separator">·</span>
-          {cityName(zone)} time
-        </div>
-        <button
-          className="live"
-          disabled={index === live && !override}
-          onClick={() => select(live)}
-        >
-          {index === live && !override ? (
-            <>
-              <span className="live-dot" /> Live
-            </>
-          ) : (
-            <>
-              <Radio size={16} /> Back to live
-            </>
-          )}
-        </button>
+    <>
+      <div className="scene">
+        <WorldMap
+          ref={map}
+          events={events}
+          index={index}
+          highlight={highlight}
+          city={currentCity}
+          time={clock.date(events[index].at) + ' at ' + clock.time(events[index].at)}
+          slide={{
+            start: (e) => pointerDown(e, 1),
+            move: pointerMove,
+            end: pointerUp,
+            wheel,
+            key: (key) => {
+              const i = keyTarget(key)
+              if (i === undefined) return false
+              if (events[i]) select(i)
+              return true
+            },
+          }}
+        />
+        {children}
       </div>
-      <div className="slider">
-        <button
-          className="arrow"
-          disabled={index === 0}
-          aria-label="Previous midnight"
-          onClick={() => select(index - 1)}
-        >
-          <ChevronLeft />
-        </button>
-        <div
-          className="rail"
-          ref={rail}
-          onScroll={onScroll}
-          onPointerDown={pointerDown}
-          onPointerMove={pointerMove}
-          onPointerCancel={pointerUp}
-          onPointerUp={pointerUp}
-          onWheel={() => {
-            requested.current = null
-          }}
-          onKeyDown={(e) => {
-            const i = (
-              {
-                ArrowLeft: index - 1,
-                ArrowRight: index + 1,
-                Home: 0,
-                End: events.length - 1,
-              } as Record<string, number>
-            )[e.key]
-            if (i === undefined) return
-            e.preventDefault()
-            if (events[i]) {
-              select(i)
-              ;(rail.current!.children[i] as HTMLElement).focus({ preventScroll: true })
-            }
-          }}
-        >
-          {events.map((event, i) => {
-            const { place, city: defaultCity } = featured(event)
-            const city = (i === index && currentCity) || defaultCity
-            return (
-              <button
-                key={event.at}
-                className={'stop' + (i < live ? ' past' : '')}
-                aria-current={index === i ? 'time' : undefined}
-                aria-label={city + ', ' + clock.date(event.at) + ' at ' + clock.time(event.at)}
-                tabIndex={i === index ? 0 : -1}
-                onClick={() => {
-                  if (index === i && !override)
-                    document
-                      .querySelector('.together')
-                      ?.scrollIntoView({
+      <section className="timeline wrap" aria-label="Midnight timeline">
+        <div className="timeline-top">
+          <div>
+            <strong>{clock.date(events[index].at)}</strong>
+            <span className="separator">·</span>
+            {cityName(zone)} time
+          </div>
+          <button
+            className="live"
+            disabled={index === live && !highlight}
+            onClick={() => select(live)}
+          >
+            {index === live && !highlight ? (
+              <>
+                <span className="live-dot" /> Live
+              </>
+            ) : (
+              <>
+                <Radio size={16} /> Back to live
+              </>
+            )}
+          </button>
+        </div>
+        <div className="slider">
+          <button
+            className="arrow"
+            disabled={index === 0}
+            aria-label="Previous midnight"
+            onClick={() => select(index - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          <div
+            className="rail"
+            ref={rail}
+            onScroll={onScroll}
+            onPointerDown={(e) => pointerDown(e, -1)}
+            onPointerMove={pointerMove}
+            onPointerCancel={pointerUp}
+            onPointerUp={pointerUp}
+            onWheel={() => {
+              requested.current = null
+            }}
+            onKeyDown={(e) => {
+              const i = keyTarget(e.key)
+              if (i === undefined) return
+              e.preventDefault()
+              if (events[i]) {
+                select(i)
+                ;(rail.current!.children[i] as HTMLElement).focus({ preventScroll: true })
+              }
+            }}
+          >
+            {events.map((event, i) => {
+              const { place, city: defaultCity } = featured(event)
+              const city = (i === index && currentCity) || defaultCity
+              return (
+                <button
+                  key={event.at}
+                  className={'stop' + (i < live ? ' past' : '')}
+                  aria-current={index === i ? 'time' : undefined}
+                  aria-label={city + ', ' + clock.date(event.at) + ' at ' + clock.time(event.at)}
+                  tabIndex={i === index ? 0 : -1}
+                  onClick={() => {
+                    if (index === i && !highlight)
+                      document.querySelector('.together')?.scrollIntoView({
                         behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
                           ? 'instant'
                           : 'smooth',
                       })
-                  else select(i)
-                }}
-              >
-                <span className="stop-inner">
-                  <b>{clock.time(event.at)}</b>
-                  <span className="track">
-                    <i />
+                    else select(i)
+                  }}
+                >
+                  <span className="stop-inner">
+                    <b>{clock.time(event.at)}</b>
+                    <span className="track">
+                      <i />
+                    </span>
+                    <Flag code={(i === index && highlight?.code) || place.code} />
+                    <span className="stop-city">
+                      {city === 'Baker and Howland Islands'
+                        ? 'Baker Island'
+                        : city === 'Chatham Islands'
+                          ? 'Chatham'
+                          : city}
+                    </span>
                   </span>
-                  <Flag code={(i === index && currentCode) || place.code} />
-                  <span className="stop-city">
-                    {city === 'Baker and Howland Islands'
-                      ? 'Baker Island'
-                      : city === 'Chatham Islands'
-                        ? 'Chatham'
-                        : city}
-                  </span>
-                </span>
-              </button>
-            )
-          })}
+                </button>
+              )
+            })}
+          </div>
+          <button
+            className="arrow"
+            disabled={index === events.length - 1}
+            aria-label="Next midnight"
+            onClick={() => select(index + 1)}
+          >
+            <ChevronRight />
+          </button>
         </div>
-        <button
-          className="arrow"
-          disabled={index === events.length - 1}
-          aria-label="Next midnight"
-          onClick={() => select(index + 1)}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

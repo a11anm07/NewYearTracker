@@ -1,6 +1,6 @@
 ---
 name: New Year Tracker
-description: A local clock and a midnight timeline framed by an illustrated harbour.
+description: A local clock and a midnight timeline paired with a sliding world map.
 colors:
   ink: "#091433"
   sky: "#051335"
@@ -15,13 +15,13 @@ colors:
 typography:
   countdown:
     fontFamily: "Manrope Variable, sans-serif"
-    fontSize: "5.5rem"
+    fontSize: "4.65rem"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.035em"
   location:
     fontFamily: "Manrope Variable, sans-serif"
-    fontSize: "2.25rem"
+    fontSize: "2.05rem"
     fontWeight: 740
     lineHeight: 1.2
     letterSpacing: "-0.03em"
@@ -107,21 +107,21 @@ components:
 
 ## Overview
 
-**Creative North Star: "Fireworks over the bay"**
+**Creative North Star: "Midnight around the world"**
 
-The brightest bursts sit either side of the clock. A dark patch of sky keeps the changing figures readable, while the lights along the water draw the eye down to the timeline.
+The clock holds still while the world slides underneath it. A warm marker identifies the selected location. Gold dots link the other places that share its midnight.
 
-Below the skyline, the scene gives way to a quiet blue surface. Flags and aligned times carry the same visual language into the country list. A small gold firework and lavender stars in the header keep the connection visible there.
+The dark ocean flows into the time strip. Flags and aligned times connect the map to country lookup.
 
 **Key Characteristics:**
 
-- A continuous horizon with open sky behind the countdown.
+- A continuous map with a fixed countdown and a moving place marker.
 - Tabular figures and consistent flag positions.
 - Lavender selection and mint live status.
 
 ## Colors
 
-Warm light belongs to the illustration and keyboard focus. Cool accents distinguish the states of the clock.
+Warm light identifies selected places and keyboard focus. Cool accents distinguish the states of the clock.
 
 ### Primary
 
@@ -134,7 +134,7 @@ Warm light belongs to the illustration and keyboard focus. Cool accents distingu
 
 ### Neutral
 
-- **Sky** joins the header to the illustration. **Ink** continues below the water.
+- **Sky** joins the header to the map. **Ink** continues below the ocean.
 - **Panel** lifts the time zone menu. **Line** separates rows.
 - **Snow** carries the figures and primary names. **Muted** carries city details, dates and offsets.
 
@@ -146,7 +146,7 @@ Manrope Variable falls back to sans-serif across the interface. The scale follow
 
 ### Hierarchy
 
-- **Countdown** uses medium-weight tabular figures. Each unit sits below its own value. The default size grows to 6rem on wide screens and steps down to 3rem at the narrowest width. Four units and three-digit days have separate compact sizes.
+- **Countdown** uses medium-weight tabular figures. Each unit sits below its own value. The default size steps down from 4.65rem to 3.15rem on phones. Four units and three-digit days have separate compact sizes.
 - **Location** pairs the flag with a balanced heading. Names longer than 23 characters use a smaller style.
 - **Section** introduces the group sharing a midnight. The Countries page title sits higher in the hierarchy at 2.2rem.
 - **Body and detail** pair a bold country with a quieter line of cities. Navigation labels use the same family with a firmer weight.
@@ -155,20 +155,20 @@ Manrope Variable falls back to sans-serif across the interface. The scale follow
 
 ## Layout
 
-The full-width bay surrounds a centred column. The timeline and grouped places share 90% of the viewport up to 1160px. Country lookup uses the same proportion up to 850px. The desktop header centres navigation between two equal columns.
+The map spans the viewport. A dark fade protects the fixed countdown on the left, with the selected location in the right half. The timeline and grouped places share 90% of the viewport up to 1160px. Country lookup uses the same proportion up to 850px. The desktop header centres navigation between two equal columns.
 
-The timeline displays nine stops, then seven at 1150px, five at 890px and three at 740px. Grouped places step from three columns to two at 890px and one at 740px. At 740px navigation moves to a full second row, and country rows drop the UTC offset to keep the time visible. At 480px the artwork occupies the lower 61% of a 345px scene.
+The timeline displays nine stops, then seven at 1150px, five at 890px and three at 740px. Grouped places step from three columns to two at 890px and one at 740px. At 740px navigation moves to a full second row, and country rows drop the UTC offset to keep the time visible. At 740px the countdown moves above the map.
 
 Use 8px between button icons and labels, 12px between desktop filters and 36px between desktop place columns. Rows use 17px above and below their contents.
 
 ## Elevation & Depth
 
-The scene fades into the header and page. Rows sit directly on ink with fine dividers. The time zone menu casts the only panel shadow.
+The scene fades into the header and page. Rows sit directly on ink with fine dividers. The time zone menu and the selected place label cast small shadows.
 
 **Shadow Vocabulary**
 
 - The floating menu uses `0 15px 40px #0007`.
-- Countdown labels use `0 1px 5px #081533` at 480px and below where the artwork approaches the text.
+- Countdown labels use `0 1px 5px #081533` at 480px and below on compact displays.
 
 ## Shapes
 
@@ -178,13 +178,15 @@ Round navigation ends and circular arrows distinguish controls from rectangular 
 
 **View switch and zone picker.** The two views share a padded blue track. The active choice keeps its fill on hover. The zone button opens a right-aligned panel with an inset search field and scrollable choices. Hover adds a translucent wash to unselected buttons and options.
 
-**Countdown.** Centre the numbers over the water in 1.79em groups. Widen the first group to 2.4em for three-digit days. Replace the figures with a greeting at midnight.
+**Countdown.** Centre the numbers within the readout in 1.79em groups. Widen the first group to 2.4em for three-digit days. Replace the figures with a greeting at midnight.
+
+**World map.** Drag right for later midnights. Keep gold markers at their geographic coordinates, even where neighbouring time zones overlap in longitude. Give the active label priority and hide nearby labels when they would overlap.
 
 **Timeline.** Stack local time, marker, flag and city. Increase the selected marker from 7px to 10px. Dim elapsed stops, give hovered stops a blue fill and centre the chosen time on release. Disable end arrows at 34% opacity. The live control stays legible when disabled and brightens on hover when available.
 
 **Country lookup.** Keep the search and sort controls together in a sticky row. Both gain a lavender border and 1px outline on focus within. Show a clear action for a populated search and an empty result. Country rows use a leading flag, wrapping city text and right-aligned time over date. A hover wash identifies clickable rows.
 
-**Interaction.** Buttons press to 80% opacity when enabled. Keyboard focus uses a 3px peach outline with 3px offset, inset on timeline stops. Buttons transition over 160ms, stops over 200ms and the location enters over 240ms. Reduced motion disables CSS transitions and animations.
+**Interaction.** Buttons press to 80% opacity when enabled. Keyboard focus uses a 3px peach outline with 3px offset, inset on timeline stops. Buttons transition over 160ms, stops over 200ms and the map follows the fractional scroll position between stops. Reduced motion disables CSS transitions and animations.
 
 ## Do's and Don'ts
 
@@ -195,5 +197,5 @@ Round navigation ends and circular arrows distinguish controls from rectangular 
 
 ### Don't:
 
-- **Don't** place bright firework centres behind the clock.
+- **Don't** place geographic labels behind the clock.
 - **Don't** carry the floating menu shadow into the country rows.
