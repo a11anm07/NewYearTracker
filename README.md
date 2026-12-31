@@ -4,7 +4,8 @@ Follow New Year around the world in a responsive TypeScript and React app. The t
 
 ## Use the tracker
 
-- **Timeline** follows the next group of places to enter the new year. Drag, swipe, scroll horizontally or use the arrows to browse. When the strip has focus, use the arrow keys, Home or End. Select **Back to live** to resume tracking.
+- **World map** moves with your finger or mouse. Drag right to follow later midnights westward or left to revisit earlier ones. The gold label identifies the selected place. Smaller gold dots mark other reference locations sharing that midnight. Nearby labels provide context.
+- **Timeline** follows the next group of places to enter the new year. Drag, swipe, scroll horizontally or use the arrows to browse. When the map or strip has focus, use the arrow keys, Home or End. Select **Back to live** to resume tracking.
 - Each stop represents one instant. The heading gives an example place, and the list below shows all the countries and territories sharing that midnight. The UTC offset describes the destination. The times on the strip follow the display zone.
 - **Countries** searches country names and the cities or regions in the time-zone database. Sort by name or arrival time. A country with multiple midnights has a row for each one. Select a row to open it on the timeline.
 - The globe menu changes the display zone for the session. Reloading restores the device zone.
@@ -36,8 +37,12 @@ The browser tests run the production build on port 4173. They cover desktop and 
 
 Offsets are calculated at local midnight on 1 January for 2027–2036, including seasonal rules. Later years use browser time-zone data where supported. The device supplies the current time and display-zone formatting. Time-zone legislation can change, so refresh the snapshot before each New Year.
 
-On a system with Python 3.9+ and an updated IANA installation containing `zone.tab` and `tzdata.zi`, run `npm run update-zones`, inspect changes to `data/zones.json`, run both test suites and rebuild. The country list follows IANA region assignments. City search covers the representative locations for these zones.
+On a system with Python 3.9+ and an updated IANA installation containing `zone.tab` and `tzdata.zi`, run `npm run update-zones`, inspect changes to `data/zones.json` and `data/coordinates.json`, run both test suites and rebuild. The country list follows IANA region assignments. City search covers the representative locations for these zones.
 
 ## Assets
 
-The bay is an original generated illustration. Its prompt is saved alongside the WebP source. Manrope, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.
+The scene follows [Yr’s Sky view](https://hjelp.yr.no/hc/no/articles/115005325129-Hvordan-fungerer-v%C3%A6rvisualiseringen). The map and time strip share a continuous scroll position while the countdown stays in place. The strip spaces stops evenly, including half-hour and quarter-hour offsets. Selecting a time highlights representative points. The map draws country borders and leaves time-zone boundaries unmarked.
+
+[Earth at Night](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) is NASA’s 2016 Black Marble composite. City lights are background geography, independent of the live schedule. The reference coordinates come from IANA’s `zone.tab`, with Baker Island added for the final stop. Coastlines and national boundaries come from [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas). Run `npm run build-map` to regenerate the SVG using D3’s equirectangular projection. The map wraps at the date line and uses no external tile service.
+
+ Manrope, Lucide and flag-icons are bundled with the app. See [third-party notices](public/third-party-notices.txt) for licenses.

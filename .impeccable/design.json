@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T15:23:35.858403+00:00",
+  "generatedAt": "2026-12-31T16:21:43.579676+00:00",
   "title": "Design System: New Year Tracker",
   "extensions": {
     "colorMeta": {
@@ -205,21 +205,12 @@
         "purpose": "Stop selection"
       },
       {
-        "name": "location",
-        "value": "240ms ease-out",
-        "purpose": "Heading entry"
-      },
-      {
         "name": "reduced",
         "value": "none",
         "purpose": "Disable animations and transitions"
       }
     ],
     "breakpoints": [
-      {
-        "name": "min-wide",
-        "value": "1600px"
-      },
       {
         "name": "max-seven-stops",
         "value": "1150px"
@@ -265,7 +256,7 @@
       "kind": "custom",
       "description": "Keep units aligned as seconds change.",
       "html": "<div class=\"ds-demo\"><div class=\"ds-timer\" role=\"timer\"><div><b>00</b><span>Hours</span></div><div><b>38</b><span>Minutes</span></div><div><b>27</b><span>Seconds</span></div></div></div>",
-      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-timer{display: flex; justify-content: center; margin: 24px auto 0; font-size: 5.5rem; line-height: 1.1;} .ds-demo .ds-timer div{display: flex; flex-direction: column; align-items: center; width: 1.79em; position: relative;} .ds-demo .ds-timer b{font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums;} .ds-demo .ds-timer div + div:before{content: ':'; position: absolute; left: 0; transform: translateX(-50%); font-size: 0.78em; font-weight: 500; color: #cbcafe; line-height: 1.23;} .ds-demo .ds-timer span{margin-top: 8px; font-size: 0.93rem; font-weight: 650; color: #f0efff;} .ds-demo input::placeholder{color: var(--muted);} .ds-demo{container-type:inline-size}.ds-demo .ds-timer{margin:0;font-size:min(5.5rem,17cqi)} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
+      "css": ".ds-demo{--ink: #091433;--line: #263351;--muted: #adbbd9;--lavender: #c6beff;--panel: #152345;font:550 1rem \"Manrope Variable\",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:#f6f8ff;padding:14px;display:flex;align-items:center;justify-content:center;color-scheme:dark;} .ds-demo :is(button,input,span,div,nav){box-sizing:border-box;} .ds-demo button,.ds-demo input{font: inherit; color: inherit; background: none; border: none; padding: 0;} .ds-demo button{cursor: pointer;} .ds-demo button{display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.16s, color 0.16s;} .ds-demo button:disabled{cursor: default;} .ds-demo button:active:not(:disabled){opacity: 0.8;} .ds-demo :focus-visible{outline: 3px solid #ffce96; outline-offset: 3px;} .ds-demo nav{display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #17264a;} .ds-demo nav button{height: 39px; border-radius: 22px; font-size: 0.9rem; font-weight: 700;} .ds-demo nav button{padding: 0 20px; color: #c1cbe1;} .ds-demo nav button:hover{background: #ffffff0c;} .ds-demo nav [aria-pressed='true'],.ds-demo nav [aria-pressed='true']:hover{background: var(--lavender); color: #191842;} .ds-demo .ds-timer{display: flex; justify-content: center; margin: 24px auto 0; font-size: 4.65rem; line-height: 1.1;} .ds-demo .ds-timer div{display: flex; flex-direction: column; align-items: center; width: 1.79em; position: relative;} .ds-demo .ds-timer b{font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums;} .ds-demo .ds-timer div + div:before{content: ':'; position: absolute; left: 0; transform: translateX(-50%); font-size: 0.78em; font-weight: 500; color: #cbcafe; line-height: 1.23;} .ds-demo .ds-timer span{margin-top: 8px; font-size: 0.93rem; font-weight: 650; color: #f0efff;} .ds-demo input::placeholder{color: var(--muted);} .ds-demo{container-type:inline-size}.ds-demo .ds-timer{margin:0;font-size:min(4.65rem,17cqi)} @media(prefers-reduced-motion:reduce){.ds-demo button,.ds-demo .ds-stop-inner{transition:none}}"
     },
     {
       "name": "Live status",
@@ -317,10 +308,10 @@
     }
   ],
   "narrative": {
-    "northStar": "Fireworks over the bay",
-    "overview": "The brightest bursts sit either side of the clock. A dark patch of sky keeps the changing figures readable, while the lights along the water draw the eye down to the timeline.\n\nBelow the skyline, the scene gives way to a quiet blue surface. Flags and aligned times carry the same visual language into the country list. A small gold firework and lavender stars in the header keep the connection visible there.",
+    "northStar": "Midnight around the world",
+    "overview": "The clock holds still while the world slides underneath it. A warm marker identifies the selected location. Gold dots link the other places that share its midnight.\n\nThe dark ocean flows into the time strip. Flags and aligned times connect the map to country lookup.",
     "keyCharacteristics": [
-      "A continuous horizon with open sky behind the countdown.",
+      "A continuous map with a fixed countdown and a moving place marker.",
       "Tabular figures and consistent flag positions.",
       "Lavender selection and mint live status."
     ],
@@ -341,13 +332,13 @@
       "Do keep the time and date aligned when a city list wraps."
     ],
     "donts": [
-      "Don't place bright firework centres behind the clock.",
+      "Don't place geographic labels behind the clock.",
       "Don't carry the floating menu shadow into the country rows."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "fd66725fe2631fe0e1edfa6015347aac334647fc05d0fb4b923fa08ecc1f93d2"
+    "digest": "0e538211025e9d262f50cba459a94e9dbdf12b666ead8a07eb06fd1866a0cad7"
   }
 }

@@ -20,4 +20,4 @@ See who enters the new year at each instant, browse ahead, and find the time for
 
 ## Capabilities and Constraints
 
-A horizontally scrolling timeline inspired by Yr's forecast interaction and a separate, simple searchable country list. Represent countries in multiple time zones at each relevant midnight. Open on who is next with a live countdown and show times in the viewer’s local zone.
+A draggable world map and a horizontally scrolling timeline share one selection, inspired by Yr’s forecast interaction. Keep a separate, simple searchable country list. Represent countries in multiple time zones at each relevant midnight. Open on who is next with a live countdown and show times in the viewer’s local zone.

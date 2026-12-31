@@ -91,3 +91,91 @@ test('drag or touch-swipe changes the selected midnight', async ({ page }, testI
   await expect(page.getByRole('heading', { level: 1 })).not.toContainText('Perth')
   await expect(page.getByRole('button', { name: 'Back to live' })).toBeVisible()
 })
+
+test('the landscape moves between stops, tracks the hand, then snaps to the rail', async ({
+  page,
+}, info) => {
+  const map = page.getByRole('slider', { name: /World map/ })
+  const box = (await map.boundingBox())!
+  const x = box.x + box.width * 0.4,
+    y = box.y + box.height * 0.72
+  const strip = page.locator('.rail')
+  const selected = page.locator('.stop[aria-current]')
+  const stride = (await selected.boundingBox())!.width
+  const left = () => page.locator('.globe').evaluate((el) => el.getBoundingClientRect().x)
+  const before = await left()
+  const timerY = (await page.getByRole('timer').boundingBox())!.y
+  const touch = info.project.name === 'phone' ? await page.context().newCDPSession(page) : null
+  if (touch)
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  else {
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+  }
+  async function move(dx: number) {
+    if (touch)
+      await touch.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x: x + dx, y }],
+      })
+    else await page.mouse.move(x + dx, y, { steps: 4 })
+  }
+  await move(stride * 0.36)
+  await expect.poll(left).toBeGreaterThan(before + 3)
+  await expect(selected).toContainText('Perth')
+  await move(stride * 1.2)
+  await expect(selected).toContainText('Bangkok')
+  await expect(map).toHaveAttribute('aria-valuetext', /Bangkok/)
+  await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+  expect((await page.getByRole('timer').boundingBox())!.y).toBeCloseTo(timerY, 0)
+  if (touch) await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  else await page.mouse.up()
+  await expect
+    .poll(async () => Math.abs((await strip.evaluate((el) => el.scrollLeft)) / stride - 11))
+    .toBeLessThan(0.02)
+  await page.getByRole('button', { name: 'Back to live' }).click()
+  await expect.poll(left).toBeCloseTo(before, 0)
+  await expect(page.locator('.map-marker')).toHaveText('Perth')
+})
+
+test('horizontal trackpad movement accumulates and the map supports keyboard navigation', async ({
+  page,
+}) => {
+  const map = page.getByRole('slider')
+  await map.hover()
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(15, 0)
+  await expect(page.locator('.map-marker')).toHaveText('Bangkok')
+  await map.focus()
+  await map.press('Home')
+  await expect(page.locator('.map-marker')).toHaveText('Kiritimati')
+  await map.press('ArrowRight')
+  await expect(page.locator('.map-marker')).toHaveText('Chatham Islands')
+  await map.press('End')
+  await expect(page.locator('.map-marker')).toHaveText('Baker and Howland Islands')
+  await map.press('ArrowRight')
+  await expect(page.getByRole('button', { name: 'Next midnight' })).toBeDisabled()
+})
+
+test('search target lands on the map and keyboard navigation stays in sync', async ({ page }) => {
+  await page.getByRole('button', { name: 'Countries', exact: true }).click()
+  await page.getByRole('searchbox').fill('Detroit')
+  await page.locator('.place-row').click()
+  await expect(page.locator('.map-marker')).toHaveText('Detroit')
+  await page.getByRole('slider').press('ArrowRight')
+  await expect(page.locator('.map-marker')).toHaveText('Chicago')
+})
+
+test('a narrow startup viewport recovers to the selected location on resize', async ({ page }) => {
+  const size = page.viewportSize()!
+  await page.setViewportSize({ width: 1, height: 500 })
+  await page.reload()
+  await page.locator('.map-marker').waitFor({ state: 'attached' })
+  await page.setViewportSize(size)
+  await expect
+    .poll(async () => {
+      const pin = await page.locator('.map-marker').boundingBox()
+      return pin ? (pin.x + pin.width / 2) / size.width : 0
+    })
+    .toBeCloseTo(size.width > 740 ? 0.71 : 0.5, 1)
+  await expect(page.locator('.map-marker')).toHaveText('Perth')
+})
